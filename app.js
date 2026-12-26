@@ -49,11 +49,32 @@ const saveLast = () => { try { localStorage.setItem("doorz_last", JSON.stringify
 const getLast = () => { try { return JSON.parse(localStorage.getItem("doorz_last") || "null"); } catch (e) { return null; } };
 const save = () => { localStorage.setItem("doorz_cart", JSON.stringify(S.cart)); localStorage.setItem("doorz_sel", JSON.stringify(S.sel)); localStorage.setItem("doorz_lang", S.lang); };
 
+// Keep entered text intact each time checkout is drawn again.
+const formText = value => String(value).replace(/[&<>"']/g, char => ({
+  "&":"&amp;", "<":"&lt;", ">":"&gt;", "\"":"&quot;", "'":"&#39;"
+})[char]);
+const latinDigits = value => String(value).replace(/[٠-٩۰-۹]/g, char => String(char.charCodeAt(0) & 15));
+function normalizedMobile(value) {
+  return latinDigits(value)
+    .replace(/[\s\-()]/g, "")
+    .replace(/^(?:\+20|0020)(?=1\d{9}$)/, "0");
+}
+
+const noProductPhoto = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'%3E%3C/svg%3E";
+
 /* ============ render ============ */
 function applyLang() {
   const ar = S.lang === "ar";
   document.documentElement.lang = S.lang;
   document.documentElement.dir = ar ? "rtl" : "ltr";
+  const search = document.getElementById("q");
+  if (search) {
+    search.placeholder = ar ? "دوّر على صنف" : "Search the menu";
+    search.setAttribute("aria-label", ar ? "بحث في المنيو" : "Search the menu");
+  }
+  const languageSwitch = document.getElementById("lang");
+  languageSwitch.setAttribute("aria-label", "English");
+  languageSwitch.setAttribute("aria-checked", String(!ar));
   document.querySelectorAll("[data-t]").forEach(el => {
     const k = el.getAttribute("data-t");
     if (T[S.lang][k] !== undefined) el.innerHTML = T[S.lang][k];
@@ -159,8 +180,8 @@ function cardHTML(m) {
   const unit = hasSz ? "" : (d.unit || "");
   const chips = hasSz ? `<div class="sizes">${m.sizes.map(s =>
     `<button class="sz${sel && s.k === sel.k ? " on" : ""}" data-sz="${m.id}|${s.k}">${s[S.lang] || s.ar} <b>${money(s.price)}</b></button>`).join("")}</div>` : "";
-  return `<article class="card${sold ? " sold" : ""}${m.img && m.img.startsWith("") ? "" : " noimg"}" data-card="${m.id}">
-      <div class="ph"><a href="product.html?id=${m.id}"><img src="${m.img}" alt="${d.name}" loading="lazy"></a>${sold ? `<span class="sold-tag">${t("sold")}</span>` : (unit ? `<span class="unit">${unit}</span>` : "")}</div>
+  return `<article class="card${sold ? " sold" : ""}${m.img && !m.img.startsWith("data:") ? "" : " noimg"}" data-card="${m.id}">
+      <div class="ph"><a href="product.html?id=${m.id}"><img src="${m.img || noProductPhoto}" alt="${d.name}" loading="lazy"></a>${sold ? `<span class="sold-tag">${t("sold")}</span>` : (unit ? `<span class="unit">${unit}</span>` : "")}</div>
       <div class="body">
         <h3><a href="product.html?id=${m.id}">${d.name}</a></h3>
         ${d.desc ? `<p class="d" data-full="${String(d.desc).replace(/"/g,"&quot;")}">${d.desc}</p>` : ""}
@@ -259,7 +280,7 @@ function productHTML(m) {
   const chips = hasSz ? `<div class="sizes prod-sizes">${m.sizes.map(s =>
     `<button class="sz${sel && s.k === sel.k ? " on" : ""}" data-psz="${s.k}">${s[S.lang] || s.ar} <b>${money(s.price)}</b></button>`).join("")}</div>` : "";
   return `<div class="prod">
-    <div class="prod-media"><img src="${m.img}" alt="${d.name}">${m.sold ? `<span class="sold-tag">${t("sold")}</span>` : (unit ? `<span class="unit">${unit}</span>` : "")}</div>
+    <div class="prod-media"><img src="${m.img || noProductPhoto}" alt="${d.name}">${m.sold ? `<span class="sold-tag">${t("sold")}</span>` : (unit ? `<span class="unit">${unit}</span>` : "")}</div>
     <div class="prod-info">
       ${cat ? `<span class="eyebrow">${cat[S.lang] || cat.ar}</span>` : ""}
       <h1>${d.name}</h1>
@@ -359,7 +380,7 @@ function renderCart() {
       const d = p.m[S.lang] || p.m.ar;
       const nm = p.s ? `${d.name} — ${p.s[S.lang] || p.s.ar}` : d.name;
       return `<div class="line">
-        <img src="${p.m.img}" alt="">
+        <img src="${p.m.img || noProductPhoto}" alt="">
         <div style="flex:1">
           <div class="nm">${nm}</div>
           <div class="pr">${money(p.price)}${p.unit ? " · " + p.unit : ""}</div>
@@ -386,10 +407,10 @@ function renderCart() {
         <button data-type="delivery" class="${S.type === "delivery" ? "on" : ""}">${t("delivery")}</button>
         <button data-type="pickup" class="${S.type === "pickup" ? "on" : ""}">${t("pickup")}</button>
       </div>
-      <div class="field" id="f-name"><label>${t("name")}</label><input id="in-name" value="${S.form.name}" placeholder="${t("namePh")}"><div class="err">${t("errName")}</div></div>
-      <div class="field" id="f-phone"><label>${t("phone")}</label><input id="in-phone" inputmode="tel" value="${S.form.phone}" placeholder="${t("phonePh")}"><div class="err">${t("errPhone")}</div></div>
-      <div class="field" id="f-addr" style="${S.type === "pickup" ? "display:none" : ""}"><label>${t("address")}</label><textarea id="in-address" placeholder="${t("addressPh")}">${S.form.address}</textarea><div class="err">${t("errAddr")}</div></div>
-      <div class="field"><label>${t("notes")}</label><textarea id="in-notes" placeholder="${t("notesPh")}">${S.form.notes}</textarea></div>
+      <div class="field" id="f-name"><label for="in-name">${t("name")}</label><input id="in-name" value="${formText(S.form.name)}" placeholder="${t("namePh")}"><div class="err">${t("errName")}</div></div>
+      <div class="field" id="f-phone"><label for="in-phone">${t("phone")}</label><input id="in-phone" type="tel" inputmode="tel" dir="ltr" value="${formText(S.form.phone)}" placeholder="${t("phonePh")}"><div class="err">${t("errPhone")}</div></div>
+      <div class="field" id="f-addr" style="${S.type === "pickup" ? "display:none" : ""}"><label for="in-address">${t("address")}</label><textarea id="in-address" placeholder="${t("addressPh")}">${formText(S.form.address)}</textarea><div class="err">${t("errAddr")}</div></div>
+      <div class="field"><label for="in-notes">${t("notes")}</label><textarea id="in-notes" placeholder="${t("notesPh")}">${formText(S.form.notes)}</textarea></div>
       <div class="tot"><span>${t("sub")}</span><b>${money(cartTotal())}</b></div>
       ${feeNow() ? `<div class="tot"><span>${t("ship")}</span><b>${money(feeNow())}</b></div>` : ""}
       <div class="tot big"><span>${t("subtotal")}</span><b>${money(grandTotal())}</b></div>`;
@@ -434,7 +455,7 @@ function buildMessage() {
   L.push("");
   L.push(`${t("type")}: ${S.type === "delivery" ? t("delivery") : t("pickup")}`);
   if (S.form.name.trim()) L.push(`${t("nm")}: ${S.form.name.trim()}`);
-  L.push(`${t("ph")}: ${S.form.phone.trim()}`);
+  L.push(`${t("ph")}: ${normalizedMobile(S.form.phone)}`);
   if (S.type === "delivery" && S.form.address.trim()) L.push(`${t("ad")}: ${S.form.address.trim()}`);
   if (S.form.notes.trim()) L.push(`${t("nt")}: ${S.form.notes.trim()}`);
   return L.join("\n");
@@ -453,10 +474,10 @@ function checkoutPageHTML() {
     const p = parseKey(key); if (!p) return "";
     const d = p.m[S.lang] || p.m.ar;
     const nm = p.s ? `${d.name} — ${p.s[S.lang] || p.s.ar}` : d.name;
-    return `<li class="ck-item">
-      <img src="${p.m.img}" alt="">
+    return `<li class="ck-item" style="grid-template-columns:${p.m.img && !p.m.img.startsWith('data:') ? 'clamp(36px, 6vw, 52px) ' : ''}minmax(0,1fr) auto auto">
+      ${p.m.img && !p.m.img.startsWith('data:') ? `<img src="${p.m.img}" alt="" style="width:100%;height:auto;aspect-ratio:1">` : ''}
       <div class="ck-nm">${nm}${p.unit ? `<span class="ck-u">${p.unit}</span>` : ""}</div>
-      <div class="ck-q">×${q}</div>
+      <div class="ck-q" style="display:block">×${q}</div>
       <div class="ck-p">${money(p.price * q)}</div>
     </li>`;
   }).join("");
@@ -485,10 +506,10 @@ function checkoutPageHTML() {
         <button data-type="delivery" class="${S.type === "delivery" ? "on" : ""}">${t("delivery")}</button>
         <button data-type="pickup" class="${S.type === "pickup" ? "on" : ""}">${t("pickup")}</button>
       </div>
-      <div class="field" id="f-name"><label>${t("name")}</label><input id="in-name" value="${S.form.name}" placeholder="${t("namePh")}"><div class="err">${t("errName")}</div></div>
-      <div class="field" id="f-phone"><label>${t("phone")}</label><input id="in-phone" inputmode="tel" value="${S.form.phone}" placeholder="${t("phonePh")}"><div class="err">${t("errPhone")}</div></div>
-      <div class="field" id="f-addr" style="${S.type === "pickup" ? "display:none" : ""}"><label>${t("address")}</label><textarea id="in-address" placeholder="${t("addressPh")}">${S.form.address}</textarea><div class="err">${t("errAddr")}</div></div>
-      <div class="field"><label>${t("notes")}</label><textarea id="in-notes" placeholder="${t("notesPh")}">${S.form.notes}</textarea></div>
+      <div class="field" id="f-name"><label for="in-name">${t("name")}</label><input id="in-name" value="${formText(S.form.name)}" placeholder="${t("namePh")}"><div class="err">${t("errName")}</div></div>
+      <div class="field" id="f-phone"><label for="in-phone">${t("phone")}</label><input id="in-phone" type="tel" inputmode="tel" dir="ltr" value="${formText(S.form.phone)}" placeholder="${t("phonePh")}"><div class="err">${t("errPhone")}</div></div>
+      <div class="field" id="f-addr" style="${S.type === "pickup" ? "display:none" : ""}"><label for="in-address">${t("address")}</label><textarea id="in-address" placeholder="${t("addressPh")}">${formText(S.form.address)}</textarea><div class="err">${t("errAddr")}</div></div>
+      <div class="field"><label for="in-notes">${t("notes")}</label><textarea id="in-notes" placeholder="${t("notesPh")}">${formText(S.form.notes)}</textarea></div>
       <button class="btn btn-red" id="sendWa">${t("send")}</button>
       <div class="hint">${t("sendNote")}</div>
     </div>
@@ -516,7 +537,7 @@ function renderCheckoutPage() {
 
 function sendOrder() {
   if (CLOSED) { toast(t("closedToast")); return; }
-  const phone = S.form.phone.replace(/[\s\-()]/g, "");
+  const phone = normalizedMobile(S.form.phone);
   let ok = true;
   const mark = (id, bad) => { const f = document.getElementById(id); if (f) f.classList.toggle("bad", bad); if (bad) ok = false; };
   mark("f-name", S.form.name.trim().length < 2);
@@ -546,7 +567,12 @@ document.getElementById("cartBtn").onclick = openDrawer;
 document.getElementById("closeDrawer").onclick = closeDrawer;
 scrim.onclick = closeDrawer;
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeDrawer(); });
-document.getElementById("lang").onclick = () => { S.lang = S.lang === "ar" ? "en" : "ar"; save(); applyLang(); refreshStatus(); };
+const languageControl = document.getElementById("lang");
+languageControl.tabIndex = 0;
+languageControl.onclick = () => { S.lang = S.lang === "ar" ? "en" : "ar"; save(); applyLang(); refreshStatus(); };
+languageControl.onkeydown = e => {
+  if (e.key === "Enter" || e.key === " ") { e.preventDefault(); languageControl.click(); }
+};
 document.getElementById("burger").onclick = () => document.querySelector(".top").classList.toggle("nav-open");
 document.querySelectorAll("nav.main a").forEach(a => a.onclick = () => document.querySelector(".top").classList.remove("nav-open"));
 const floatWa = document.getElementById("floatWa");
@@ -626,7 +652,13 @@ function applySettings(rows) {
   };
   setTel(1, g["رقم الموبايل الأول"]); setTel(2, g["رقم الموبايل الثاني"]);
   if (g["سعر الشحن"] !== undefined && String(g["سعر الشحن"]).trim() !== "") DELIVERY_FEE = numOf(g["سعر الشحن"], DELIVERY_FEE);
-  put("ar", "timeV", g["وقت التوصيل المتوقع"]); put("en", "timeV", g["وقت التوصيل المتوقع"]);
+  const deliveryTime = g["وقت التوصيل المتوقع"];
+  put("ar", "timeV", deliveryTime);
+  if (deliveryTime) {
+    const minutes = latinDigits(deliveryTime).match(/^(?:من\s+)?(\d+)(?:\s*(?:[-–—]|إلى|الى|لـ?|to)\s*(\d+))?\s*(?:دقيق(?:ة|ه)|دقائق|minutes?|mins?\.?)$/i);
+    if (minutes) put("en", "timeV", minutes[1] + (minutes[2] ? "–" + minutes[2] : "") + " min");
+    else put("en", "timeV", deliveryTime);
+  }
   put("ar", "minV", g["أقل قيمة أوردر"]); put("en", "minV", g["أقل قيمة أوردر"]);
   if (g["العملة عربي"]) CURRENCY.ar = g["العملة عربي"];
   if (g["العملة إنجليزي"]) CURRENCY.en = g["العملة إنجليزي"];
