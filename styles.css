@@ -843,3 +843,5 @@ body{background:var(--cream)}
 .cats.loop .cat-track{animation:none!important;transform:none;display:flex;gap:inherit;will-change:transform}
 .cats.loop .cat[data-dup]{display:flex!important}
 .cats .cat{flex:0 0 auto}
+@media(max-width:640px){.cats.loop{-webkit-mask-image:linear-gradient(to right,rgba(0,0,0,0) 0,#000 58px,#000 calc(100% - 58px),rgba(0,0,0,0) 100%);mask-image:linear-gradient(to right,rgba(0,0,0,0) 0,#000 58px,#000 calc(100% - 58px),rgba(0,0,0,0) 100%)}}
+@media(min-width:641px){.cats.loop{-webkit-mask-image:linear-gradient(to right,rgba(0,0,0,0) 0,#000 80px,#000 calc(100% - 80px),rgba(0,0,0,0) 100%);mask-image:linear-gradient(to right,rgba(0,0,0,0) 0,#000 80px,#000 calc(100% - 80px),rgba(0,0,0,0) 100%)}}
