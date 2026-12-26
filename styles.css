@@ -845,3 +845,6 @@ body{background:var(--cream)}
 .cats .cat{flex:0 0 auto}
 @media(max-width:640px){.cats.loop{-webkit-mask-image:linear-gradient(to right,rgba(0,0,0,0) 0,#000 58px,#000 calc(100% - 58px),rgba(0,0,0,0) 100%);mask-image:linear-gradient(to right,rgba(0,0,0,0) 0,#000 58px,#000 calc(100% - 58px),rgba(0,0,0,0) 100%)}}
 @media(min-width:641px){.cats.loop{-webkit-mask-image:linear-gradient(to right,rgba(0,0,0,0) 0,#000 80px,#000 calc(100% - 80px),rgba(0,0,0,0) 100%);mask-image:linear-gradient(to right,rgba(0,0,0,0) 0,#000 80px,#000 calc(100% - 80px),rgba(0,0,0,0) 100%)}}
+.cats.loop.fits{overflow:visible;-webkit-mask-image:none;mask-image:none;justify-content:center}
+.cats.loop.fits .cat-track{transform:none!important;justify-content:center;width:100%}
+.cats.loop.fits .cat[data-dup]{display:none!important}
