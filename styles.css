@@ -848,3 +848,32 @@ body{background:var(--cream)}
 .cats.loop.fits{overflow:visible;-webkit-mask-image:none;mask-image:none;justify-content:center}
 .cats.loop.fits .cat-track{transform:none!important;justify-content:center;width:100%}
 .cats.loop.fits .cat[data-dup]{display:none!important}
+
+/* ---- flavour picker ---- */
+.fv-pick{margin:22px 0 0;padding:16px 18px 6px;background:#FDF6EC;border:1px solid var(--line);border-radius:var(--r)}
+.fv-sub{margin:0 0 12px;font-size:13.5px;font-weight:800;color:var(--muted)}
+.fv-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.fv-lbl{font-size:13px;font-weight:800;color:var(--ink);min-width:46px}
+.fv-chips{display:flex;gap:7px;flex-wrap:wrap}
+.fv-chip{padding:7px 13px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-size:13px;font-weight:700;color:#4A423B;transition:.15s}
+.fv-chip:hover{border-color:var(--red)}
+.fv-chip.on{background:var(--red);border-color:var(--red);color:#fff}
+.add.wide{width:auto;height:40px;padding:0 15px;border-radius:12px;font-size:12.5px;font-weight:800;display:grid;place-items:center;white-space:nowrap}
+.line .fvl{font-size:12.5px;color:var(--muted);font-weight:700;margin-top:2px}
+.ck-fv{display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin-top:3px}
+.fvm{position:fixed;inset:0;z-index:110;display:none}
+.fvm.on{display:block}
+.fvm-scrim{position:absolute;inset:0;background:rgba(18,16,14,.58)}
+.fvm-card{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(500px,92vw);max-height:86vh;overflow:auto;background:var(--paper);border-radius:18px;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.fvm-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line);background:var(--cream);border-radius:18px 18px 0 0}
+.fvm-hd h3{font-size:18px}
+.fvm-bd{padding:16px 18px 6px}
+.fvm-sub{margin:0 0 12px;font-size:13.5px;font-weight:800;color:var(--muted)}
+.fvm-ft{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 18px 18px;border-top:1px solid var(--line)}
+.fvm-price{font-family:'Cairo',sans-serif;font-weight:900;font-size:20px;color:var(--red)}
+
+@media(max-width:560px){
+  .fv-row{flex-direction:column;align-items:stretch;gap:7px;margin-bottom:14px}
+  .fv-lbl{min-width:0;font-size:12.5px}
+  .fv-chip{padding:7px 12px;font-size:13px}
+}

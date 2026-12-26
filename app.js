@@ -4,6 +4,18 @@ let CONTACT_WA = "201131589950";                 // restaurant WhatsApp
 let CURRENCY = { ar: "ج.م", en: "EGP" };
 let DELIVERY_FEE = 0;
 
+/* ============ flavour choices ============ */
+/* Trays where the customer picks a flavour for each half. The list is the restaurant's own five chicken flavours. */
+const FLAVOURS = [
+  { id: "original", ar: "أوريجنال", en: "Original" },
+  { id: "tandoori", ar: "تندوري", en: "Tandoori" },
+  { id: "bbq", ar: "باربكيو", en: "BBQ" },
+  { id: "sweetchilli", ar: "سويت شيلي", en: "Sweet Chili" },
+  { id: "biryani", ar: "برياني", en: "Biryani" }
+];
+const PICKS = { "offer-7": 3 }; /* ملوك الدجاج: 3 half madghout, a flavour for each */
+const pickN = id => PICKS[id] || 0;
+
 /* ============ menu (fallback until the sheet answers) ============ */
 let CATS = [{"id":"chicken","ar":"مضغوط فراخ","en":"Chicken Madghout","order":0,"on":true},{"id":"meat","ar":"مضغوط لحم بلدي","en":"Beef Madghout","order":1,"on":true},{"id":"mab","ar":"المبكبكة الليبية","en":"Libyan Mbakbaka","order":2,"on":true},{"id":"offers","ar":"العروض والصواني","en":"Trays & Offers","order":3,"on":true},{"id":"extras","ar":"إضافات ومشروبات","en":"Extras & Drinks","order":4,"on":true}];
 let MENU = [{"id":"original","cat":"مضغوط فراخ","price":"Quarter","ar":{"name":"مضغوط أوريجنال","desc":"طريقتنا في الضغط، رز بسمتي مدفون في عصارة البهارات، ومعاه دقوس وتومية.","unit":""},"en":{"name":"Original Madghout","desc":"Our house method: basmati rice pressure-cooked in the spice juices, served with daqqous and toumeya.","unit":""},"img":"original.jpg","best":true,"offer":false,"sold":false,"sizes":[{"k":"ربع","ar":"ربع","en":"Quarter","price":170,"order":0},{"k":"نص","ar":"نص","en":"Half","price":250,"order":1}]},{"id":"tandoori","cat":"مضغوط فراخ","price":"Quarter","ar":{"name":"مضغوط تندوري","desc":"فراخ غرقانة في تتبيلة التندوري الهندية ومدفونة مع الرز.","unit":""},"en":{"name":"Tandoori Madghout","desc":"Chicken soaked in Indian tandoori marinade and buried in the rice.","unit":""},"img":"tandoori.jpg","best":true,"offer":false,"sold":false,"sizes":[{"k":"ربع","ar":"ربع","en":"Quarter","price":180,"order":0},{"k":"نص","ar":"نص","en":"Half","price":260,"order":1}]},{"id":"bbq","cat":"مضغوط فراخ","price":"Quarter","ar":{"name":"مضغوط باربكيو","desc":"فراخ مضغوطة في صوص الباربكيو المدخّن.","unit":""},"en":{"name":"BBQ Madghout","desc":"Chicken pressure-cooked in smoked BBQ sauce.","unit":""},"img":"bbq.jpg","best":true,"offer":false,"sold":false,"sizes":[{"k":"ربع","ar":"ربع","en":"Quarter","price":175,"order":0},{"k":"نص","ar":"نص","en":"Half","price":255,"order":1}]},{"id":"sweetchilli","cat":"مضغوط فراخ","price":"Quarter","ar":{"name":"مضغوط سويت شيلي","desc":"فراخ مضغوطة ومغمورة بصلصة السويت شيلي.","unit":""},"en":{"name":"Sweet Chili Madghout","desc":"Chicken cooked and coated in sweet chili sauce.","unit":""},"img":"sweetchilli.jpg","best":true,"offer":false,"sold":false,"sizes":[{"k":"ربع","ar":"ربع","en":"Quarter","price":175,"order":0},{"k":"نص","ar":"نص","en":"Half","price":255,"order":1}]},{"id":"biryani","cat":"مضغوط فراخ","price":"Quarter","ar":{"name":"مضغوط برياني","desc":"فراخ مضغوطة بخلطة وتوابل البرياني الغنية.","unit":""},"en":{"name":"Biryani Madghout","desc":"Chicken cooked with a rich biryani spice mix.","unit":""},"img":"biryani.jpg","best":true,"offer":false,"sold":false,"sizes":[{"k":"ربع","ar":"ربع","en":"Quarter","price":175,"order":0},{"k":"نص","ar":"نص","en":"Half","price":255,"order":1}]},{"id":"beef","cat":"مضغوط لحم بلدي","price":295,"ar":{"name":"مضغوط لحم بلدي","desc":"لحم بلدي طازج مدبوح يوميًا، مع رز بسمتي مضغوط ودقوس وتومية.","unit":""},"en":{"name":"Local Beef Madghout","desc":"Fresh local beef butchered daily, with pressure-cooked basmati, daqqous and toumeya.","unit":""},"img":"meat.jpg","best":true,"offer":false,"sold":false},{"id":"maqalqal","cat":"مضغوط لحم بلدي","price":310,"ar":{"name":"مضغوط مقلقل لحم بلدي","desc":"لحم بلدي غرقان في تسبيكة المقلقل، مع رز بسمتي مضغوط.","unit":""},"en":{"name":"Beef Maqalqal Madghout","desc":"Local beef in a rich maqalqal sauce, with pressure-cooked basmati.","unit":""},"img":"maqalqal.jpg","best":false,"offer":false,"sold":false},{"id":"mab-meat","cat":"المبكبكة الليبية","price":265,"ar":{"name":"مبكبكة باللحم","desc":"مكرونة مبكبكة ليبية باللحم في صلصة الطماطم والتوابل.","unit":""},"en":{"name":"Mbakbaka with Beef","desc":"Libyan mbakbaka pasta with beef in tomato and spice sauce.","unit":""},"img":"","best":false,"offer":false,"sold":false},{"id":"mab-sausage","cat":"المبكبكة الليبية","price":170,"ar":{"name":"مبكبكة بالسجق","desc":"مكرونة مبكبكة ليبية بالسجق في صلصة الطماطم والتوابل.","unit":""},"en":{"name":"Mbakbaka with Sausage","desc":"Libyan mbakbaka pasta with sausage in tomato and spice sauce.","unit":""},"img":"","best":false,"offer":false,"sold":false},{"id":"mab-kofta","cat":"المبكبكة الليبية","price":180,"ar":{"name":"مبكبكة بكرات اللحم","desc":"مكرونة مبكبكة ليبية بكرات اللحم في صلصة الطماطم.","unit":""},"en":{"name":"Mbakbaka with Meatballs","desc":"Libyan mbakbaka pasta with beef meatballs in tomato sauce.","unit":""},"img":"","best":false,"offer":false,"sold":false},{"id":"mab-chicken","cat":"المبكبكة الليبية","price":160,"ar":{"name":"مبكبكة بالفراخ","desc":"مكرونة مبكبكة ليبية بالفراخ في صلصة الطماطم والتوابل.","unit":""},"en":{"name":"Mbakbaka with Chicken","desc":"Libyan mbakbaka pasta with chicken in tomato and spice sauce.","unit":""},"img":"","best":false,"offer":false,"sold":false},{"id":"offer-1","cat":"العروض والصواني","price":1069,"ar":{"name":"صينية العريس","desc":"2 نص مضغوط + 2 مضغوط لحم بلدي + بطاطس + 2 بيج كولا + سلطة + سلطة زبادي + طحينة + كاتشب + تومية + دقوس — كان بـ1240 ج.م","unit":""},"en":{"name":"Groom's Tray","desc":"2 half chicken madghout + 2 beef madghout + chips, 2 big colas, salad, yogurt salad, tahini, ketchup, toumeya, daqqous - was EGP 1240","unit":""},"img":"","best":false,"offer":true,"sold":false},{"id":"offer-2","cat":"العروض والصواني","price":660,"ar":{"name":"عرض الليبي","desc":"2 نص مضغوط + مبكبكة بالسجق — كان بـ690 ج.م","unit":""},"en":{"name":"El Liby Offer","desc":"2 half chicken madghout + mbakbaka with sausage - was EGP 690","unit":""},"img":"","best":false,"offer":true,"sold":false},{"id":"offer-3","cat":"العروض والصواني","price":765,"ar":{"name":"عرض الرايق","desc":"نص مضغوط + مضغوط لحم بلدي + مبكبكة بالسجق + بطاطس + 2 بيج كولا + سلطة + سلطة زبادي + طحينة + كاتشب + تومية + دقوس — كان بـ860 ج.م","unit":""},"en":{"name":"El Rayeq Mix","desc":"Half chicken madghout + beef madghout + mbakbaka with sausage + chips, 2 big colas, salad, yogurt salad, tahini, ketchup, toumeya and daqqous - was EGP 860","unit":""},"img":"","best":false,"offer":true,"sold":false},{"id":"offer-4","cat":"العروض والصواني","price":755,"ar":{"name":"عرض الأكيلة","desc":"مضغوط لحم بلدي + نص مضغوط + مبكبكة بالسجق + بطاطس + 2 بيج كولا + سلطة + سلطة زبادي + طحينة + كاتشب + تومية + دقوس — كان بـ840 ج.م","unit":""},"en":{"name":"El Akela Mix","desc":"Beef madghout + half chicken madghout + mbakbaka with sausage + chips, 2 big colas, salad, yogurt salad, tahini, ketchup, toumeya and daqqous - was EGP 840","unit":""},"img":"","best":false,"offer":true,"sold":false},{"id":"offer-5","cat":"العروض والصواني","price":872,"ar":{"name":"عرض التويز","desc":"2 مضغوط لحم بلدي + نص مضغوط + بطاطس + 2 بيج كولا + سلطة + سلطة زبادي + طحينة + كاتشب + تومية + دقوس — كان بـ965 ج.م","unit":""},"en":{"name":"El Twins Mix","desc":"2 beef madghout + half chicken madghout + chips, 2 big colas, salad, yogurt salad, tahini, ketchup, toumeya and daqqous - was EGP 965","unit":""},"img":"","best":false,"offer":true,"sold":false},{"id":"offer-6","cat":"العروض والصواني","price":820,"ar":{"name":"كبار المحلة VIP","desc":"مقلقل لحم بلدي + مضغوط لحم بلدي + مبكبكة بكرات اللحم + بطاطس + 2 بيج كولا + سلطة + سلطة زبادي + طحينة + كاتشب + تومية + دقوس — كان بـ905 ج.م","unit":""},"en":{"name":"Mahalla VIP","desc":"Beef maqalqal + beef madghout + mbakbaka with meatballs + chips, 2 big colas, salad, yogurt salad, tahini, ketchup, toumeya and daqqous - was EGP 905","unit":""},"img":"","best":false,"offer":true,"sold":false},{"id":"offer-7","cat":"العروض والصواني","price":815,"ar":{"name":"ملوك الدجاج","desc":"3 نص مضغوط بالنكهة اللي تختارها + بطاطس + 3 بيج كولا + سلطة زبادي وطحينة وكاتشب وتومية ودقوس — كان بـ900 ج.م","unit":""},"en":{"name":"Chicken Kings","desc":"3 half chicken madghout in the flavours you pick + chips, 3 big colas, yogurt salad, tahini, ketchup, toumeya, daqqous - was EGP 900","unit":""},"img":"","best":false,"offer":true,"sold":false},{"id":"offer-8","cat":"العروض والصواني","price":1340,"ar":{"name":"صينية العيلة (4-5 أفراد)","desc":"2 نص مضغوط + 2 مضغوط لحم بلدي + 2 مبكبكة بالسجق + بطاطس + 2 بيج كولا + سلطة + سلطة زبادي + طحينة + كاتشب + تومية + دقوس — كان بـ1530 ج.م","unit":""},"en":{"name":"Family Tray (4-5)","desc":"2 half chicken madghout + 2 beef madghout + 2 mbakbaka with sausage + chips, 2 big colas, salad, yogurt salad, tahini, ketchup, toumeya and daqqous - was EGP 1530","unit":""},"img":"","best":false,"offer":true,"sold":false},{"id":"offer-9","cat":"العروض والصواني","price":2640,"ar":{"name":"صينية العزومة (6-8 أفراد)","desc":"4 نص مضغوط + 4 مضغوط لحم بلدي + 4 مبكبكة بالسجق + بطاطس + 2 بيج كولا + سلطة + سلطة زبادي + طحينة + كاتشب + تومية + دقوس — كان بـ2970 ج.م","unit":""},"en":{"name":"Feast Tray (6-8)","desc":"4 half chicken madghout + 4 beef madghout + 4 mbakbaka with sausage + chips, 2 big colas, salad, yogurt salad, tahini, ketchup, toumeya and daqqous - was EGP 2970","unit":""},"img":"","best":false,"offer":true,"sold":false},{"id":"x-1","cat":"إضافات ومشروبات","price":45,"ar":{"name":"رز بلبن الليبي","desc":"حلو الحليب والرز على الطريقة الليبية.","unit":""},"en":{"name":"Libyan Rice Pudding","desc":"Libyan-style rice pudding.","unit":""},"img":"","best":false,"offer":false,"sold":false},{"id":"x-2","cat":"إضافات ومشروبات","price":38,"ar":{"name":"فرايز","desc":"بطاطس مقرمشة.","unit":""},"en":{"name":"Fries","desc":"Crispy fries.","unit":""},"img":"","best":false,"offer":false,"sold":false},{"id":"x-3","cat":"إضافات ومشروبات","price":65,"ar":{"name":"تشيز فرايز","desc":"بطاطس بصوص الجبنة.","unit":""},"en":{"name":"Cheese Fries","desc":"Fries with cheese sauce.","unit":""},"img":"","best":false,"offer":false,"sold":false},{"id":"x-4","cat":"إضافات ومشروبات","price":55,"ar":{"name":"فرايز باربكيو","desc":"بطاطس بصوص الباربكيو.","unit":""},"en":{"name":"BBQ Fries","desc":"Fries with BBQ sauce.","unit":""},"img":"","best":false,"offer":false,"sold":false},{"id":"x-5","cat":"إضافات ومشروبات","price":55,"ar":{"name":"فرايز سويت شيلي","desc":"بطاطس بصوص السويت شيلي.","unit":""},"en":{"name":"Sweet Chili Fries","desc":"Fries with sweet chili sauce.","unit":""},"img":"","best":false,"offer":false,"sold":false},{"id":"x-6","cat":"إضافات ومشروبات","price":50,"ar":{"name":"فرايز كاتشب","desc":"بطاطس بالكاتشب.","unit":""},"en":{"name":"Ketchup Fries","desc":"Fries with ketchup.","unit":""},"img":"","best":false,"offer":false,"sold":false},{"id":"x-7","cat":"إضافات ومشروبات","price":70,"ar":{"name":"أرز إضافي","desc":"طبق رز بسمتي مضغوط.","unit":""},"en":{"name":"Extra Rice","desc":"An extra plate of pressure-cooked basmati.","unit":""},"img":"","best":false,"offer":false,"sold":false},{"id":"x-8","cat":"إضافات ومشروبات","price":15,"ar":{"name":"بيج كولا","desc":"بيج كولا.","unit":""},"en":{"name":"Big Cola","desc":"Big Cola.","unit":""},"img":"","best":false,"offer":false,"sold":false},{"id":"x-9","cat":"إضافات ومشروبات","price":20,"ar":{"name":"دقوس","desc":"صوص الطماطم الحار على طريقتنا.","unit":""},"en":{"name":"Daqqous","desc":"Our house spicy tomato sauce.","unit":""},"img":"","best":false,"offer":false,"sold":false},{"id":"x-10","cat":"إضافات ومشروبات","price":25,"ar":{"name":"تومية","desc":"تومية بالطريقة الخليجية.","unit":""},"en":{"name":"Toumeya","desc":"Gulf-style garlic sauce.","unit":""},"img":"","best":false,"offer":false,"sold":false},{"id":"x-11","cat":"إضافات ومشروبات","price":30,"ar":{"name":"سلطة زبادي","desc":"زبادي بالخيار والنعناع.","unit":""},"en":{"name":"Yogurt Salad","desc":"Yogurt with cucumber and mint.","unit":""},"img":"","best":false,"offer":false,"sold":false},{"id":"x-12","cat":"إضافات ومشروبات","price":20,"ar":{"name":"سلطة","desc":"سلطة خضرا.","unit":""},"en":{"name":"Salad","desc":"Green salad.","unit":""},"img":"","best":false,"offer":false,"sold":false},{"id":"x-13","cat":"إضافات ومشروبات","price":25,"ar":{"name":"طحينة","desc":"طحينة.","unit":""},"en":{"name":"Tahini","desc":"Tahini.","unit":""},"img":"","best":false,"offer":false,"sold":false},{"id":"x-14","cat":"إضافات ومشروبات","price":20,"ar":{"name":"كاتشب","desc":"كاتشب.","unit":""},"en":{"name":"Ketchup","desc":"Ketchup.","unit":""},"img":"","best":false,"offer":false,"sold":false},{"id":"x-15","cat":"إضافات ومشروبات","price":25,"ar":{"name":"صوص باربكيو","desc":"صوص باربكيو.","unit":""},"en":{"name":"BBQ Sauce","desc":"BBQ sauce.","unit":""},"img":"","best":false,"offer":false,"sold":false},{"id":"x-16","cat":"إضافات ومشروبات","price":25,"ar":{"name":"صوص سويت شيلي","desc":"صوص سويت شيلي.","unit":""},"en":{"name":"Sweet Chili Sauce","desc":"Sweet chili sauce.","unit":""},"img":"","best":false,"offer":false,"sold":false}];
@@ -14,12 +26,13 @@ let OFFER = ["offer-1","offer-2","offer-3","offer-4","offer-5","offer-6","offer-
 let OPEN_MIN = 13 * 60;
 let CLOSE_MIN = 3 * 60;
 
-const T = {"ar":{"brand":"مضغوط الليبي","brandSub":"مضغوط وأكل عربي خليجي · المحلة الكبرى","navHome":"الرئيسية","navMenu":"المنيو","navAbout":"عننا","navContact":"تواصل معانا","cart":"السلة","heroTag":"الشعبية · المحلة الكبرى","heroTitle":"مضغوط <em>الليبي</em>","heroLead":"رز بسمتي بيتضغط في حلة الضغط مع عصارة البهارات، فراخ بخمس نكهات، ولحم بلدي طازج بيتدبح كل يوم. اختار من المنيو، اكتب بياناتك، وأوردرك يوصلنا واتساب.","heroCta1":"اطلب من المنيو","heroCta2":"المواعيد والعنوان","fact1":"يوميًا","fact1b":"من ١ م لـ ٣ ص","fact2":"توصيل","fact2b":"٣٠–٤٥ دقيقة","fact3":"الدفع","fact3b":"عند الاستلام","f1":"في حلة الضغط","f1p":"الرز بيشرب نفس الشوربة والتوابل، فالطعم بيوصل لآخر حباية.","f2":"لحم بلدي طازج","f2p":"من دبيحة اليوم، مفيش حاجة مجمّدة.","f3":"فاتحين لحد ٣ الفجر","f3p":"كل يوم من ١ الضهر لحد ٣ بعد منتصف الليل.","bestEyebrow":"الأكثر طلبًا","bestTitle":"اللي الكل بيطلبه","bestSub":"أصناف بتتكرر على كل ترابيزة.","bestCta":"شوف المنيو كله","offersEyebrow":"عروض","offersTitle":"صواني وعروض","offersSub":"صواني للعيلة والعزومات بسعر أوفر من الأصناف لوحدها.","menuEyebrow":"المنيو","menuTitle":"اختار اللي على مزاجك","menuSub":"مضغوط فراخ ولحم، مبكبكة ليبية، صواني وإضافات.","aboutEyebrow":"عننا","aboutTitle":"مضغوط الليبي في المحلة","aboutP1":"مضغوط الليبي في الشعبية، بجوار مستشفى الربيع في المحلة الكبرى. رز بسمتي مضغوط في حلة الضغط، فراخ بخمس نكهات، ولحم بلدي طازج، ومع كل وجبة دقوس وتومية.","aboutP2":"اختار من المنيو، اكتب بياناتك، وإحنا بنجهز الأوردر ونوصله في ٣٠–٤٥ دقيقة.","stat1":"٣٦","stat1b":"صنف على المنيو","stat2":"٥","stat2b":"أقسام من المضغوط للإضافات","stat3":"٣ ص","stat3b":"بيفتح كل يوم لحد","stepsEyebrow":"إزاي تطلب","stepsTitle":"تلات خطوات","s1":"اختار من المنيو","s1p":"ضيف الأصناف اللي تحبها للسلة، وحدد الحجم والكمية.","s2":"اكتب بياناتك","s2p":"الاسم والموبايل والعنوان، وسعر التوصيل بيتضاف على الأوردر.","s3":"استلم وادفع","s3p":"بنجهز الأوردر ونوصله، والدفع عند الاستلام.","contactEyebrow":"تواصل معانا","contactTitle":"مكاننا","contactH":"مضغوط الليبي","placeEyebrow":"العنوان","placeTitle":"مكاننا","talkEyebrow":"التواصل","talkTitle":"كلّمنا","talkSub":"أرقامنا وحساباتنا ومواعيد العمل.","addrL":"العنوان","phoneL":"الموبايل","waL":"واتساب","addrV":"الشعبية، بجوار مستشفى الربيع، المحلة الكبرى","fbL":"فيسبوك","mapBtn":"افتح الخريطة","openMap":"افتح الموقع على الخريطة","hoursL":"المواعيد","home":"الرئيسية","heroKicker":"الشعبية · المحلة الكبرى","heroLine":"مضغوط فراخ · لحم بلدي · مبكبكة","heroFoot1":"يوميًا من ١ م لـ ٣ ص","heroFoot2":"أوردر من الموقع","prodAdd":"ضيف للسلة","prodBack":"ارجع للمنيو","prodRelated":"من نفس القسم","sold":"خلص النهاردة","prodMeta1":"من منيو مضغوط الليبي","prodMeta2":"فاتحين لحد ٣ الفجر","prodMeta3":"الدفع عند الاستلام","prodNF":"الصنف مش موجود","prodNFP":"يمكن الاسم اتغير. اختار من المنيو.","footP":"مضغوط وأكل عربي خليجي في المحلة الكبرى. اطلب من الموقع.","footNav":"روابط","footContact":"تواصل","copyR":"مضغوط الليبي · جميع الحقوق محفوظة","floatT":"اطلب من المنيو","emptyCart":"السلة فاضية","emptyHint":"اختار من المنيو الأول.","goMenu":"روح للمنيو","repeatLast":"اطلب تاني زي آخر مرة","checkout":"إتمام الأوردر","keepShop":"رجوع للمنيو","ckEyebrow":"الأوردر","ckTitle":"كمّل بياناتك","ckSub":"راجع الأصناف، اكتب بياناتك، وأكد الأوردر.","ckSum":"تفاصيل الطلب","ckData":"بياناتك","back":"رجوع للسلة","subtotal":"الإجمالي","sub":"المجموع","ship":"التوصيل","orderType":"نوع الطلب","delivery":"توصيل","pickup":"استلام من الفرع","name":"الاسم","namePh":"اسمك","phone":"رقم الموبايل","phonePh":"01xxxxxxxxx","address":"العنوان","addressPh":"الشارع والعلامة المميزة","notes":"ملاحظات","notesPh":"أي حاجة تحب تقولها (اختياري)","send":"ابعت الأوردر","sendNote":"راجع الأصناف والبيانات قبل الإرسال.","errName":"اكتب اسمك","errPhone":"رقم موبايل مصري صحيح (11 رقم)","errAddr":"اكتب العنوان","added":"اتضاف للسلة","removed":"اتشال من السلة","waHi":"مساء الخير، عايز أطلب من مضغوط الليبي","item":"الصنف","qty":"الكمية","total":"الإجمالي","type":"نوع الطلب","nm":"الاسم","ph":"الموبايل","ad":"العنوان","nt":"ملاحظات","orderHead":"أوردر جديد من موقع مضغوط الليبي","closedToast":"مقفولين دلوقتي، الأوردرات هترجع قريب.","payL":"الدفع","payV":"عند الاستلام","timeL":"وقت التوصيل المتوقع","timeV":"","minL":"أقل قيمة أوردر","minV":""},"en":{"brand":"EL LIBY","brandSub":"Madghout & Gulf food · Mahalla","navHome":"Home","navMenu":"Menu","navAbout":"About","navContact":"Contact","cart":"Cart","heroTag":"El Shaabeya · Mahalla","heroTitle":"EL LIBY <em>MADGHOUT</em>","heroLead":"Basmati rice pressure-cooked in the spice juices, five chicken flavours and fresh local beef. Pick from the menu, add your details, and your order reaches us on WhatsApp.","heroCta1":"Order from the menu","heroCta2":"Hours and address","fact1":"Daily","fact1b":"1 PM to 3 AM","fact2":"Delivery","fact2b":"30–45 minutes","fact3":"Payment","fact3b":"On delivery","f1":"In the pressure cooker","f1p":"The rice drinks the same broth and spices, so the flavour reaches every grain.","f2":"Fresh local beef","f2p":"From the day's butchering. Nothing frozen.","f3":"Open until 3 AM","f3p":"Every day from 1 PM until 3 after midnight.","bestEyebrow":"Most ordered","bestTitle":"What everyone orders","bestSub":"The plates that keep coming back.","bestCta":"See the full menu","offersEyebrow":"Offers","offersTitle":"Trays and offers","offersSub":"Family and gathering trays for less than the items apart.","menuEyebrow":"Menu","menuTitle":"Pick what you like","menuSub":"Chicken and beef madghout, Libyan mbakbaka, trays and extras.","aboutEyebrow":"About","aboutTitle":"El Liby in Mahalla","aboutP1":"El Liby is in El Shaabeya, next to El Rabie Hospital in Mahalla El Kobra. Pressure-cooked basmati, chicken in five flavours, fresh local beef, and free daqqous and toumeya with every plate.","aboutP2":"Pick from the menu, add your details, and we prepare and deliver within 30 to 45 minutes.","stat1":"36","stat1b":"items on the menu","stat2":"5","stat2b":"sections from madghout to extras","stat3":"3 AM","stat3b":"open until","stepsEyebrow":"How to order","stepsTitle":"Three steps","s1":"Pick from the menu","s1p":"Add what you like to the cart and set the size and quantity.","s2":"Add your details","s2p":"Name, mobile and address. The delivery fee is added to the order.","s3":"Receive and pay","s3p":"We cook and deliver, and you pay cash on delivery.","contactEyebrow":"Contact","contactTitle":"Find us","contactH":"EL LIBY","placeEyebrow":"Address","placeTitle":"Find us","talkEyebrow":"Contact","talkTitle":"Talk to us","talkSub":"Our number, our accounts and our opening hours.","addrL":"Address","phoneL":"Mobile","waL":"WhatsApp","addrV":"El Shaabeya, next to El Rabie Hospital, Mahalla El Kobra","fbL":"Facebook","mapBtn":"Open the map","openMap":"Open our location on the map","hoursL":"Opening hours","home":"Home","heroKicker":"El Shaabeya · Mahalla","heroLine":"Chicken madghout · beef · mbakbaka","heroFoot1":"Daily 1 PM to 3 AM","heroFoot2":"Order from the site","prodAdd":"Add to cart","prodBack":"Back to the menu","prodRelated":"More from this section","sold":"Sold out today","prodMeta1":"From the El Liby menu","prodMeta2":"Open until 3 AM","prodMeta3":"Pay on delivery","prodNF":"Item not found","prodNFP":"The name may have changed. Pick something from the menu.","footP":"Madghout and Gulf food in Mahalla El Kobra. Order from the site.","footNav":"Links","footContact":"Contact","copyR":"El Liby · All rights reserved","floatT":"Order from the menu","emptyCart":"Your cart is empty","emptyHint":"Pick something from the menu first.","goMenu":"Go to the menu","repeatLast":"Order again","checkout":"Checkout","keepShop":"Back to the menu","ckEyebrow":"Order","ckTitle":"Your details","ckSub":"Check your items, add your details and confirm.","ckSum":"Order details","ckData":"Your details","back":"Back to cart","subtotal":"Total","sub":"Subtotal","ship":"Delivery fee","orderType":"Order type","delivery":"Delivery","pickup":"Pick up from the branch","name":"Name","namePh":"Your name","phone":"Mobile number","phonePh":"01xxxxxxxxx","address":"Address","addressPh":"Street and landmark","notes":"Notes","notesPh":"Anything you want to tell us (optional)","send":"Send the order","sendNote":"Check the items and your details before sending.","errName":"Enter your name","errPhone":"A valid Egyptian mobile (11 digits)","errAddr":"Enter the address","added":"Added to cart","removed":"Removed from cart","waHi":"Hello, I would like to order from EL LIBY","item":"Item","qty":"Qty","total":"Total","type":"Order type","nm":"Name","ph":"Phone","ad":"Address","nt":"Notes","orderHead":"New order from the EL LIBY website","closedToast":"We are closed right now, orders reopen soon.","payL":"Payment","payV":"Cash on delivery","timeL":"Expected delivery","timeV":"","minL":"Minimum order","minV":""}};
+const T = {"ar":{"brand":"مضغوط الليبي","brandSub":"مضغوط وأكل عربي خليجي · المحلة الكبرى","navHome":"الرئيسية","navMenu":"المنيو","navAbout":"عننا","navContact":"تواصل معانا","cart":"السلة","heroTag":"الشعبية · المحلة الكبرى","heroTitle":"مضغوط <em>الليبي</em>","heroLead":"رز بسمتي بيتضغط في حلة الضغط مع عصارة البهارات، فراخ بخمس نكهات، ولحم بلدي طازج بيتدبح كل يوم. اختار من المنيو، اكتب بياناتك، وأوردرك يوصلنا واتساب.","heroCta1":"اطلب من المنيو","heroCta2":"المواعيد والعنوان","fact1":"يوميًا","fact1b":"من ١ م لـ ٣ ص","fact2":"توصيل","fact2b":"٣٠–٤٥ دقيقة","fact3":"الدفع","fact3b":"عند الاستلام","f1":"في حلة الضغط","f1p":"الرز بيشرب نفس الشوربة والتوابل، فالطعم بيوصل لآخر حباية.","f2":"لحم بلدي طازج","f2p":"من دبيحة اليوم، مفيش حاجة مجمّدة.","f3":"فاتحين لحد ٣ الفجر","f3p":"كل يوم من ١ الضهر لحد ٣ بعد منتصف الليل.","bestEyebrow":"الأكثر طلبًا","bestTitle":"اللي الكل بيطلبه","bestSub":"أصناف بتتكرر على كل ترابيزة.","bestCta":"شوف المنيو كله","offersEyebrow":"عروض","offersTitle":"صواني وعروض","offersSub":"صواني للعيلة والعزومات بسعر أوفر من الأصناف لوحدها.","menuEyebrow":"المنيو","menuTitle":"اختار اللي على مزاجك","menuSub":"مضغوط فراخ ولحم، مبكبكة ليبية، صواني وإضافات.","aboutEyebrow":"عننا","aboutTitle":"مضغوط الليبي في المحلة","aboutP1":"مضغوط الليبي في الشعبية، بجوار مستشفى الربيع في المحلة الكبرى. رز بسمتي مضغوط في حلة الضغط، فراخ بخمس نكهات، ولحم بلدي طازج، ومع كل وجبة دقوس وتومية.","aboutP2":"اختار من المنيو، اكتب بياناتك، وإحنا بنجهز الأوردر ونوصله في ٣٠–٤٥ دقيقة.","stat1":"٣٦","stat1b":"صنف على المنيو","stat2":"٥","stat2b":"أقسام من المضغوط للإضافات","stat3":"٣ ص","stat3b":"بيفتح كل يوم لحد","stepsEyebrow":"إزاي تطلب","stepsTitle":"تلات خطوات","s1":"اختار من المنيو","s1p":"ضيف الأصناف اللي تحبها للسلة، وحدد الحجم والكمية.","s2":"اكتب بياناتك","s2p":"الاسم والموبايل والعنوان، وسعر التوصيل بيتضاف على الأوردر.","s3":"استلم وادفع","s3p":"بنجهز الأوردر ونوصله، والدفع عند الاستلام.","contactEyebrow":"تواصل معانا","contactTitle":"مكاننا","contactH":"مضغوط الليبي","placeEyebrow":"العنوان","placeTitle":"مكاننا","talkEyebrow":"التواصل","talkTitle":"كلّمنا","talkSub":"أرقامنا وحساباتنا ومواعيد العمل.","addrL":"العنوان","phoneL":"الموبايل","waL":"واتساب","addrV":"الشعبية، بجوار مستشفى الربيع، المحلة الكبرى","fbL":"فيسبوك","mapBtn":"افتح الخريطة","openMap":"افتح الموقع على الخريطة","hoursL":"المواعيد","home":"الرئيسية","heroKicker":"الشعبية · المحلة الكبرى","heroLine":"مضغوط فراخ · لحم بلدي · مبكبكة","heroFoot1":"يوميًا من ١ م لـ ٣ ص","heroFoot2":"أوردر من الموقع","prodAdd":"ضيف للسلة","fvPick":"اختار النكهات","fvTitle":"اختار نكهة لكل نص","fvHalf":"نص","fvLabel":"النكهات","fvAdd":"ضيف للسلة","prodBack":"ارجع للمنيو","prodRelated":"من نفس القسم","sold":"خلص النهاردة","prodMeta1":"من منيو مضغوط الليبي","prodMeta2":"فاتحين لحد ٣ الفجر","prodMeta3":"الدفع عند الاستلام","prodNF":"الصنف مش موجود","prodNFP":"يمكن الاسم اتغير. اختار من المنيو.","footP":"مضغوط وأكل عربي خليجي في المحلة الكبرى. اطلب من الموقع.","footNav":"روابط","footContact":"تواصل","copyR":"مضغوط الليبي · جميع الحقوق محفوظة","floatT":"اطلب من المنيو","emptyCart":"السلة فاضية","emptyHint":"اختار من المنيو الأول.","goMenu":"روح للمنيو","repeatLast":"اطلب تاني زي آخر مرة","checkout":"إتمام الأوردر","keepShop":"رجوع للمنيو","ckEyebrow":"الأوردر","ckTitle":"كمّل بياناتك","ckSub":"راجع الأصناف، اكتب بياناتك، وأكد الأوردر.","ckSum":"تفاصيل الطلب","ckData":"بياناتك","back":"رجوع للسلة","subtotal":"الإجمالي","sub":"المجموع","ship":"التوصيل","orderType":"نوع الطلب","delivery":"توصيل","pickup":"استلام من الفرع","name":"الاسم","namePh":"اسمك","phone":"رقم الموبايل","phonePh":"01xxxxxxxxx","address":"العنوان","addressPh":"الشارع والعلامة المميزة","notes":"ملاحظات","notesPh":"أي حاجة تحب تقولها (اختياري)","send":"ابعت الأوردر","sendNote":"راجع الأصناف والبيانات قبل الإرسال.","errName":"اكتب اسمك","errPhone":"رقم موبايل مصري صحيح (11 رقم)","errAddr":"اكتب العنوان","added":"اتضاف للسلة","removed":"اتشال من السلة","waHi":"مساء الخير، عايز أطلب من مضغوط الليبي","item":"الصنف","qty":"الكمية","total":"الإجمالي","type":"نوع الطلب","nm":"الاسم","ph":"الموبايل","ad":"العنوان","nt":"ملاحظات","orderHead":"أوردر جديد من موقع مضغوط الليبي","closedToast":"مقفولين دلوقتي، الأوردرات هترجع قريب.","payL":"الدفع","payV":"عند الاستلام","timeL":"وقت التوصيل المتوقع","timeV":"","minL":"أقل قيمة أوردر","minV":""},"en":{"brand":"EL LIBY","brandSub":"Madghout & Gulf food · Mahalla","navHome":"Home","navMenu":"Menu","navAbout":"About","navContact":"Contact","cart":"Cart","heroTag":"El Shaabeya · Mahalla","heroTitle":"EL LIBY <em>MADGHOUT</em>","heroLead":"Basmati rice pressure-cooked in the spice juices, five chicken flavours and fresh local beef. Pick from the menu, add your details, and your order reaches us on WhatsApp.","heroCta1":"Order from the menu","heroCta2":"Hours and address","fact1":"Daily","fact1b":"1 PM to 3 AM","fact2":"Delivery","fact2b":"30–45 minutes","fact3":"Payment","fact3b":"On delivery","f1":"In the pressure cooker","f1p":"The rice drinks the same broth and spices, so the flavour reaches every grain.","f2":"Fresh local beef","f2p":"From the day's butchering. Nothing frozen.","f3":"Open until 3 AM","f3p":"Every day from 1 PM until 3 after midnight.","bestEyebrow":"Most ordered","bestTitle":"What everyone orders","bestSub":"The plates that keep coming back.","bestCta":"See the full menu","offersEyebrow":"Offers","offersTitle":"Trays and offers","offersSub":"Family and gathering trays for less than the items apart.","menuEyebrow":"Menu","menuTitle":"Pick what you like","menuSub":"Chicken and beef madghout, Libyan mbakbaka, trays and extras.","aboutEyebrow":"About","aboutTitle":"El Liby in Mahalla","aboutP1":"El Liby is in El Shaabeya, next to El Rabie Hospital in Mahalla El Kobra. Pressure-cooked basmati, chicken in five flavours, fresh local beef, and free daqqous and toumeya with every plate.","aboutP2":"Pick from the menu, add your details, and we prepare and deliver within 30 to 45 minutes.","stat1":"36","stat1b":"items on the menu","stat2":"5","stat2b":"sections from madghout to extras","stat3":"3 AM","stat3b":"open until","stepsEyebrow":"How to order","stepsTitle":"Three steps","s1":"Pick from the menu","s1p":"Add what you like to the cart and set the size and quantity.","s2":"Add your details","s2p":"Name, mobile and address. The delivery fee is added to the order.","s3":"Receive and pay","s3p":"We cook and deliver, and you pay cash on delivery.","contactEyebrow":"Contact","contactTitle":"Find us","contactH":"EL LIBY","placeEyebrow":"Address","placeTitle":"Find us","talkEyebrow":"Contact","talkTitle":"Talk to us","talkSub":"Our number, our accounts and our opening hours.","addrL":"Address","phoneL":"Mobile","waL":"WhatsApp","addrV":"El Shaabeya, next to El Rabie Hospital, Mahalla El Kobra","fbL":"Facebook","mapBtn":"Open the map","openMap":"Open our location on the map","hoursL":"Opening hours","home":"Home","heroKicker":"El Shaabeya · Mahalla","heroLine":"Chicken madghout · beef · mbakbaka","heroFoot1":"Daily 1 PM to 3 AM","heroFoot2":"Order from the site","prodAdd":"Add to cart","fvPick":"Pick the flavours","fvTitle":"Pick a flavour for each half","fvHalf":"Half","fvLabel":"Flavours","fvAdd":"Add to cart","prodBack":"Back to the menu","prodRelated":"More from this section","sold":"Sold out today","prodMeta1":"From the El Liby menu","prodMeta2":"Open until 3 AM","prodMeta3":"Pay on delivery","prodNF":"Item not found","prodNFP":"The name may have changed. Pick something from the menu.","footP":"Madghout and Gulf food in Mahalla El Kobra. Order from the site.","footNav":"Links","footContact":"Contact","copyR":"El Liby · All rights reserved","floatT":"Order from the menu","emptyCart":"Your cart is empty","emptyHint":"Pick something from the menu first.","goMenu":"Go to the menu","repeatLast":"Order again","checkout":"Checkout","keepShop":"Back to the menu","ckEyebrow":"Order","ckTitle":"Your details","ckSub":"Check your items, add your details and confirm.","ckSum":"Order details","ckData":"Your details","back":"Back to cart","subtotal":"Total","sub":"Subtotal","ship":"Delivery fee","orderType":"Order type","delivery":"Delivery","pickup":"Pick up from the branch","name":"Name","namePh":"Your name","phone":"Mobile number","phonePh":"01xxxxxxxxx","address":"Address","addressPh":"Street and landmark","notes":"Notes","notesPh":"Anything you want to tell us (optional)","send":"Send the order","sendNote":"Check the items and your details before sending.","errName":"Enter your name","errPhone":"A valid Egyptian mobile (11 digits)","errAddr":"Enter the address","added":"Added to cart","removed":"Removed from cart","waHi":"Hello, I would like to order from EL LIBY","item":"Item","qty":"Qty","total":"Total","type":"Order type","nm":"Name","ph":"Phone","ad":"Address","nt":"Notes","orderHead":"New order from the EL LIBY website","closedToast":"We are closed right now, orders reopen soon.","payL":"Payment","payV":"Cash on delivery","timeL":"Expected delivery","timeV":"","minL":"Minimum order","minV":""}};
 /* ============ state ============ */
 const S = {
   lang: localStorage.getItem("liby_lang") || "ar",
   cart: JSON.parse(localStorage.getItem("liby_cart") || "{}"),
   sel: JSON.parse(localStorage.getItem("liby_sel") || "{}"),
+  fv: JSON.parse(localStorage.getItem("liby_fv") || "{}") || {},
   cat: "tray", q: "",
   view: "cart",
   type: "delivery",
@@ -31,23 +44,51 @@ const moneyTxt = n => n.toLocaleString("en-US") + " " + CURRENCY[S.lang];
 const itemById = id => MENU.find(m => m.id === id);
 const sizeOf = (m, k) => (m && m.sizes ? m.sizes.find(s => s.k === k) : null);
 function selKey(m) { if (!m || !m.sizes || !m.sizes.length) return ""; const k = S.sel[m.id]; return m.sizes.some(s => s.k === k) ? k : m.sizes[0].k; }
-const cartKey = (id, k) => k ? id + "|" + k : id;
+const keyBase = k => { const h = k.indexOf("#"); const b = h < 0 ? k : k.slice(0, h); const i = b.indexOf("|"); return i < 0 ? b : b.slice(0, i); };
+const cartKey = (id, k, fv) => (k ? id + "|" + k : id) + (fv && fv.length ? "#" + fv.join("+") : "");
 function parseKey(key) {
-  const i = key.indexOf("|");
-  const id = i < 0 ? key : key.slice(0, i);
+  const h = key.indexOf("#");
+  const base = h < 0 ? key : key.slice(0, h);
+  const i = base.indexOf("|");
+  const id = i < 0 ? base : base.slice(0, i);
   const m = itemById(id);
   if (!m) return null;
-  const s = i < 0 ? null : sizeOf(m, key.slice(i + 1));
-  return { m, s, key, price: s ? s.price : m.price, unit: s ? (s[S.lang] || s.ar) : ((m[S.lang] || m.ar).unit || "") };
+  const s = i < 0 ? null : sizeOf(m, base.slice(i + 1));
+  const fv = h < 0 ? [] : key.slice(h + 1).split("+").filter(f => FLAVOURS.some(x => x.id === f));
+  return { m, s, fv, key, price: s ? s.price : m.price, unit: s ? (s[S.lang] || s.ar) : ((m[S.lang] || m.ar).unit || "") };
 }
-const itemQty = id => Object.entries(S.cart).reduce((n, [k, q]) => (k === id || k.indexOf(id + "|") === 0) ? n + q : n, 0);
+const itemQty = id => Object.entries(S.cart).reduce((n, [k, q]) => keyBase(k) === id ? n + q : n, 0);
 const cartCount = () => Object.values(S.cart).reduce((a, b) => a + b, 0);
 const cartTotal = () => Object.entries(S.cart).reduce((s, [k, q]) => { const p = parseKey(k); return s + (p ? p.price * q : 0); }, 0);
 const feeNow = () => (S.type === "delivery" ? DELIVERY_FEE : 0);
 const grandTotal = () => cartTotal() + feeNow();
 const saveLast = () => { try { localStorage.setItem("liby_last", JSON.stringify({ cart: S.cart, type: S.type, at: Date.now() })); } catch (e) {} };
 const getLast = () => { try { return JSON.parse(localStorage.getItem("liby_last") || "null"); } catch (e) { return null; } };
-const save = () => { localStorage.setItem("liby_cart", JSON.stringify(S.cart)); localStorage.setItem("liby_sel", JSON.stringify(S.sel)); localStorage.setItem("liby_lang", S.lang); };
+const save = () => { localStorage.setItem("liby_cart", JSON.stringify(S.cart)); localStorage.setItem("liby_sel", JSON.stringify(S.sel)); localStorage.setItem("liby_fv", JSON.stringify(S.fv || {})); localStorage.setItem("liby_lang", S.lang); };
+
+/* ---- flavours picked for a tray (one per half) ---- */
+function fvOf(id) {
+  const n = pickN(id);
+  if (!n) return [];
+  const saved = (S.fv && Array.isArray(S.fv[id])) ? S.fv[id].filter(f => FLAVOURS.some(x => x.id === f)) : [];
+  const out = saved.slice(0, n);
+  while (out.length < n) out.push(FLAVOURS[0].id);
+  return out;
+}
+function fvSet(id, i, f) { const a = fvOf(id); a[i] = f; S.fv = S.fv || {}; S.fv[id] = a; save(); }
+const fvName = f => { const x = FLAVOURS.find(v => v.id === f); return x ? (x[S.lang] || x.ar) : f; };
+const fvLabel = arr => arr.map(fvName).join(S.lang === "ar" ? "، " : ", ");
+function fvRowsHTML(id) {
+  const fv = fvOf(id);
+  return fv.map((cur, i) => `<div class="fv-row"><span class="fv-lbl">${t("fvHalf")} ${i + 1}</span><div class="fv-chips">${FLAVOURS.map(f => `<button type="button" class="fv-chip${f.id === cur ? " on" : ""}" data-fv="${i}:${f.id}">${f[S.lang] || f.ar}</button>`).join("")}</div></div>`).join("");
+}
+function bindFv(box, id) {
+  box.querySelectorAll("[data-fv]").forEach(b => b.onclick = () => {
+    const parts = b.dataset.fv.split(":"), i = +parts[0], f = parts[1];
+    fvSet(id, i, f);
+    box.querySelectorAll(`[data-fv^="${i}:"]`).forEach(x => x.classList.toggle("on", x.dataset.fv === i + ":" + f));
+  });
+}
 
 // Keep entered text intact each time checkout is drawn again.
 const formText = value => String(value).replace(/[&<>"']/g, char => ({
@@ -191,6 +232,9 @@ function cardHTML(m) {
   const unit = hasSz ? "" : (d.unit || "");
   const chips = hasSz ? `<div class="sizes">${m.sizes.map(s =>
     `<button class="sz${sel && s.k === sel.k ? " on" : ""}" data-sz="${m.id}|${s.k}">${s[S.lang] || s.ar} <b>${money(s.price)}</b></button>`).join("")}</div>` : "";
+  const addHTML = pickN(m.id)
+    ? `<button class="add wide" data-add="${m.id}">${t("fvPick")}</button>`
+    : `<button class="add" data-add="${m.id}" aria-label="${d.name}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>`;
   return `<article class="card${sold ? " sold" : ""}${m.img && !m.img.startsWith("data:") ? "" : " noimg"}" data-card="${m.id}">
       <div class="ph"><a href="product.html?id=${m.id}"><img src="${m.img || noProductPhoto}" alt="${d.name}" loading="lazy"></a>${sold ? `<span class="sold-tag">${t("sold")}</span>` : (unit ? `<span class="unit">${unit}</span>` : "")}</div>
       <div class="body">
@@ -199,9 +243,7 @@ function cardHTML(m) {
         ${chips}
         <div class="foot">
           <span class="price">${money(price)}</span>
-          ${sold ? "" : `<button class="add" data-add="${m.id}" aria-label="${d.name}">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-          </button>
+          ${sold ? "" : `${addHTML}
           <div class="stepper" data-step="${m.id}">
             <button data-dec="${m.id}" aria-label="-">−</button><span>${q}</span><button data-inc="${m.id}" aria-label="+">+</button>
           </div>`}
@@ -212,10 +254,19 @@ function cardHTML(m) {
 function bindCards(root) {
   root.querySelectorAll("[data-add]").forEach(b => b.onclick = () => {
     const m = itemById(b.dataset.add); if (!m) return;
+    if (pickN(m.id)) { openFv(m.id); return; }
     bump(cartKey(m.id, m.sizes ? selKey(m) : ""), 1); toast(t("added"));
   });
-  root.querySelectorAll("[data-inc]").forEach(b => b.onclick = () => { const m = itemById(b.dataset.inc); bump(cartKey(b.dataset.inc, m && m.sizes ? selKey(m) : ""), 1); });
-  root.querySelectorAll("[data-dec]").forEach(b => b.onclick = () => { const m = itemById(b.dataset.dec); bump(cartKey(b.dataset.dec, m && m.sizes ? selKey(m) : ""), -1); });
+  root.querySelectorAll("[data-inc]").forEach(b => b.onclick = () => {
+    const m = itemById(b.dataset.inc); if (!m) return;
+    if (pickN(m.id)) { openFv(m.id); return; }
+    bump(cartKey(m.id, m.sizes ? selKey(m) : ""), 1);
+  });
+  root.querySelectorAll("[data-dec]").forEach(b => b.onclick = () => {
+    const m = itemById(b.dataset.dec); if (!m) return;
+    if (pickN(m.id)) { bumpLast(m.id, -1); return; }
+    bump(cartKey(m.id, m.sizes ? selKey(m) : ""), -1);
+  });
   root.querySelectorAll("[data-sz]").forEach(b => b.onclick = () => {
     const i = b.dataset.sz.indexOf("|");
     const id = b.dataset.sz.slice(0, i), k = b.dataset.sz.slice(i + 1);
@@ -297,6 +348,7 @@ function productHTML(m) {
       <h1>${d.name}</h1>
       ${d.desc ? `<p class="prod-desc">${d.desc}</p>` : ""}
       ${chips}
+      ${pickN(m.id) ? `<div class="fv-pick"><p class="fv-sub">${t("fvTitle")}</p>${fvRowsHTML(m.id)}</div>` : ""}
       <div class="prod-buy">
         <span class="prod-price">${money(price)}</span>
         ${m.sold ? `<span class="sold-pill">${t("sold")}</span>` : `<div class="qty">
@@ -315,8 +367,9 @@ function productHTML(m) {
 function bindProduct(m) {
   const box = document.getElementById("prod");
   if (!box) return;
-  const key = () => cartKey(m.id, m.sizes ? selKey(m) : "");
+  const key = () => cartKey(m.id, m.sizes ? selKey(m) : "", fvOf(m.id));
   box.querySelectorAll("[data-psz]").forEach(b => b.onclick = () => { S.sel[m.id] = b.dataset.psz; save(); renderProduct(); });
+  bindFv(box, m.id);
   const add = box.querySelector("[data-padd]");
   if (add) add.onclick = () => { bump(key(), 1); toast(t("added")); openDrawer(); };
   const inc = box.querySelector("[data-pinc]");
@@ -394,6 +447,7 @@ function renderCart() {
         <img src="${p.m.img || noProductPhoto}" alt="">
         <div style="flex:1">
           <div class="nm">${nm}</div>
+          ${p.fv && p.fv.length ? `<div class="fvl">${t("fvLabel")}: ${fvLabel(p.fv)}</div>` : ""}
           <div class="pr">${money(p.price)}${!p.s && p.unit ? " · " + p.unit : ""}</div>
           <div class="r">
             <div class="qbox"><button data-dec="${key}">−</button><span>${q}</span><button data-inc="${key}">+</button></div>
@@ -458,6 +512,7 @@ function buildMessage() {
     const d = p.m[S.lang] || p.m.ar;
     const nm = p.s ? `${d.name} (${p.s[S.lang] || p.s.ar})` : d.name;
     L.push(`• ${q} × ${nm} = ${moneyTxt(p.price * q)}`);
+    if (p.fv && p.fv.length) L.push(`   ${t("fvLabel")}: ${fvLabel(p.fv)}`);
   });
   L.push("");
   L.push(`${t("sub")}: ${moneyTxt(cartTotal())}`);
@@ -487,7 +542,7 @@ function checkoutPageHTML() {
     const nm = p.s ? `${d.name} — ${p.s[S.lang] || p.s.ar}` : d.name;
     return `<li class="ck-item" style="grid-template-columns:${p.m.img && !p.m.img.startsWith('data:') ? 'clamp(36px, 6vw, 52px) ' : ''}minmax(0,1fr) auto auto">
       ${p.m.img && !p.m.img.startsWith('data:') ? `<img src="${p.m.img}" alt="" style="width:100%;height:auto;aspect-ratio:1">` : ''}
-      <div class="ck-nm">${nm}${!p.s && p.unit ? `<span class="ck-u">${p.unit}</span>` : ""}</div>
+      <div class="ck-nm">${nm}${p.fv && p.fv.length ? `<span class="ck-fv">${t("fvLabel")}: ${fvLabel(p.fv)}</span>` : ""}${!p.s && p.unit ? `<span class="ck-u">${p.unit}</span>` : ""}</div>
       <div class="ck-q" style="display:block">×${q}</div>
       <div class="ck-p">${money(p.price * q)}</div>
     </li>`;
@@ -567,6 +622,42 @@ function setLinks() {
 const drawer = document.getElementById("drawer"), scrim = document.getElementById("scrim");
 function openDrawer() { S.view = cartCount() ? S.view : "cart"; renderCart(); drawer.classList.add("on"); scrim.classList.add("on"); drawer.setAttribute("aria-hidden", "false"); document.body.style.overflow = "hidden"; }
 function closeDrawer() { drawer.classList.remove("on"); scrim.classList.remove("on"); drawer.setAttribute("aria-hidden", "true"); document.body.style.overflow = ""; }
+
+/* ---- flavour modal (for trays whose flavour is picked per half) ---- */
+let fvBox = null;
+function closeFv() {
+  if (!fvBox) return;
+  fvBox.classList.remove("on");
+  document.body.style.overflow = "";
+}
+function openFv(id) {
+  const m = itemById(id);
+  if (!m || !pickN(id)) return;
+  if (!fvBox) {
+    fvBox = document.createElement("div");
+    fvBox.className = "fvm";
+    fvBox.innerHTML = `<div class="fvm-scrim"></div><div class="fvm-card" role="dialog" aria-modal="true"><div class="fvm-hd"><h3 id="fvmTitle"></h3><button class="xbtn" data-fvclose aria-label="Close">✕</button></div><div class="fvm-bd"></div><div class="fvm-ft"><span class="fvm-price"></span><button class="btn btn-red" data-fvadd></button></div></div>`;
+    document.body.appendChild(fvBox);
+    fvBox.querySelector(".fvm-scrim").onclick = closeFv;
+    fvBox.querySelector("[data-fvclose]").onclick = closeFv;
+  }
+  const d = m[S.lang] || m.ar;
+  fvBox.querySelector("#fvmTitle").textContent = d.name;
+  const bd = fvBox.querySelector(".fvm-bd");
+  bd.innerHTML = `<p class="fvm-sub">${t("fvTitle")}</p>${fvRowsHTML(id)}`;
+  bindFv(bd, id);
+  fvBox.querySelector(".fvm-price").innerHTML = money(m.price);
+  const add = fvBox.querySelector("[data-fvadd]");
+  add.textContent = t("fvAdd");
+  add.onclick = () => { closeFv(); bump(cartKey(id, "", fvOf(id)), 1); toast(t("added")); };
+  fvBox.classList.add("on");
+  document.body.style.overflow = "hidden";
+}
+function bumpLast(id, d) {
+  const keys = Object.keys(S.cart).filter(k => keyBase(k) === id);
+  if (!keys.length) return;
+  bump(keys[keys.length - 1], d);
+}
 let toastTimer;
 function toast(msg) {
   const el = document.getElementById("toast");
@@ -577,7 +668,7 @@ function toast(msg) {
 document.getElementById("cartBtn").onclick = openDrawer;
 document.getElementById("closeDrawer").onclick = closeDrawer;
 scrim.onclick = closeDrawer;
-document.addEventListener("keydown", e => { if (e.key === "Escape") closeDrawer(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") { closeDrawer(); closeFv(); } });
 const languageControl = document.getElementById("lang");
 languageControl.tabIndex = 0;
 languageControl.onclick = () => { S.lang = S.lang === "ar" ? "en" : "ar"; save(); applyLang(); refreshStatus(); };
