@@ -864,13 +864,14 @@ setInterval(refreshStatus, 60000);
     var delta = (r.left + r.width / 2) - (br.left + br.width / 2);
     animFrom = pos; animTo = pos - delta; animStart = performance.now();
   }
+  var pid = null, captured = false;
   box.addEventListener("pointerdown", function (e) {
-    dragging = true; moved = 0; lastX = e.clientX; animTo = null;
-    try { box.setPointerCapture(e.pointerId); } catch (err) {}
+    dragging = true; moved = 0; lastX = e.clientX; animTo = null; pid = e.pointerId; captured = false;
   });
   box.addEventListener("pointermove", function (e) {
-    if (!dragging) return;
+    if (!dragging || e.pointerId !== pid) return;
     var dx = e.clientX - lastX; lastX = e.clientX; moved += Math.abs(dx);
+    if (!captured && moved > 4) { try { box.setPointerCapture(pid); captured = true; } catch (err) {} }
     pos += dx; norm(); apply();
   });
   function endDrag() { if (!dragging) return; dragging = false; resumeAt = Date.now() + PAUSE; }
@@ -897,3 +898,4 @@ setInterval(refreshStatus, 60000);
     if (tries > 40 && setW && started) clearInterval(iv);
   }, 250);
 })();
+
