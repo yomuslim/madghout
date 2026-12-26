@@ -837,3 +837,9 @@ body{background:var(--cream)}
 .cats.loop .cat[data-dup]{display:none!important}
 .cats .cat{scroll-snap-align:center;flex:0 0 auto}
 @media(min-width:900px){.cats.loop{justify-content:center}}
+
+/* category row: auto-drift kept, plus hand drag (JS drives the transform) */
+.cats.loop{overflow:hidden;justify-content:flex-start;touch-action:pan-y;scroll-snap-type:none;-webkit-mask-image:linear-gradient(to right,rgba(0,0,0,0) 0,#000 30px,#000 calc(100% - 30px),rgba(0,0,0,0) 100%);mask-image:linear-gradient(to right,rgba(0,0,0,0) 0,#000 30px,#000 calc(100% - 30px),rgba(0,0,0,0) 100%)}
+.cats.loop .cat-track{animation:none!important;transform:none;display:flex;gap:inherit;will-change:transform}
+.cats.loop .cat[data-dup]{display:flex!important}
+.cats .cat{flex:0 0 auto}

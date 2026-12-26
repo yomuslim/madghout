@@ -817,3 +817,69 @@ setInterval(refreshStatus, 60000);
   document.addEventListener("click", function () { setTimeout(fix, 30); }, true);
   setInterval(fix, 2000);
 })();
+
+/* category row: gentle auto-drift + hand drag, tap centres the item */
+(function () {
+  var box = document.getElementById("tabs");
+  if (!box) return;
+  var track = box.querySelector(".cat-track");
+  if (!track) return;
+  var pos = 0, setW = 0, dragging = false, lastX = 0, moved = 0, resumeAt = 0, lastT = 0, started = false;
+  var animTo = null, animFrom = 0, animStart = 0, animDur = 420;
+  var SPEED = 16, PAUSE = 1400;
+  function cats() { return track.querySelectorAll(".cat"); }
+  function measure() {
+    var all = cats(); if (!all.length) return;
+    var n = Math.round(all.length / 3); if (n < 1) { setW = 0; return; }
+    var gap = parseFloat(getComputedStyle(track).columnGap || getComputedStyle(track).gap || 0) || 0;
+    var w = 0;
+    for (var i = 0; i < n; i++) w += all[i].getBoundingClientRect().width + gap;
+    setW = w;
+  }
+  function apply() { track.style.transform = "translateX(" + pos.toFixed(2) + "px)"; }
+  function norm() { if (!setW) return; while (pos <= -setW) pos += setW; while (pos > 0) pos -= setW; }
+  function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
+  function tick(t) {
+    if (!lastT) lastT = t;
+    var dt = Math.min((t - lastT) / 1000, 0.05); lastT = t;
+    if (animTo !== null) {
+      var k = Math.min((t - animStart) / animDur, 1);
+      pos = animFrom + (animTo - animFrom) * easeOut(k);
+      norm(); apply();
+      if (k >= 1) { animTo = null; resumeAt = Date.now() + PAUSE; }
+    } else if (!dragging && Date.now() > resumeAt) {
+      pos -= SPEED * dt; norm(); apply();
+    }
+    requestAnimationFrame(tick);
+  }
+  function centre(el) {
+    if (!setW) return;
+    var r = el.getBoundingClientRect(), br = box.getBoundingClientRect();
+    var delta = (r.left + r.width / 2) - (br.left + br.width / 2);
+    animFrom = pos; animTo = pos - delta; animStart = performance.now();
+  }
+  box.addEventListener("pointerdown", function (e) {
+    dragging = true; moved = 0; lastX = e.clientX; animTo = null;
+    try { box.setPointerCapture(e.pointerId); } catch (err) {}
+  });
+  box.addEventListener("pointermove", function (e) {
+    if (!dragging) return;
+    var dx = e.clientX - lastX; lastX = e.clientX; moved += Math.abs(dx);
+    pos += dx; norm(); apply();
+  });
+  function endDrag() { if (!dragging) return; dragging = false; resumeAt = Date.now() + PAUSE; }
+  box.addEventListener("pointerup", endDrag);
+  box.addEventListener("pointercancel", endDrag);
+  box.addEventListener("pointerleave", endDrag);
+  box.addEventListener("click", function (e) {
+    var b = e.target && e.target.closest ? e.target.closest(".cat") : null;
+    if (!b || moved > 8) return;
+    setTimeout(function () { centre(b); }, 0);
+  }, true);
+  function boot() { measure(); norm(); apply(); if (!started) { started = true; requestAnimationFrame(tick); } }
+  window.addEventListener("load", boot);
+  window.addEventListener("resize", function () { measure(); apply(); });
+  document.addEventListener("click", function () { setTimeout(function () { measure(); }, 60); }, true);
+  setTimeout(boot, 300);
+  setInterval(function () { if (!setW) { measure(); if (setW) { norm(); apply(); } } }, 1200);
+})();
