@@ -335,7 +335,7 @@ body.closed .float{display:none!important}
 
 /* compact menu search */
 .searchwrap{display:flex;justify-content:flex-end;margin:-6px 0 20px}
-.searchwrap input{width:min(260px,100%);height:42px;border:1px solid var(--line);border-radius:999px;background:#fff;padding:0 40px 0 16px;font:inherit;font-size:14px;color:var(--ink);outline:none;transition:.2s}
+.searchwrap input{width:min(260px,100%);height:42px;border:1px solid var(--line);border-radius:999px;background:#fff;padding:0;padding-inline-start:16px;padding-inline-end:40px;font:inherit;font-size:14px;color:var(--ink);outline:none;transition:.2s}
 .searchwrap input:focus{border-color:var(--red);box-shadow:0 0 0 3px rgba(176,20,28,.08)}
 .searchwrap{position:relative}
 .searchwrap::after{content:"";position:absolute;inset-inline-end:15px;top:12px;width:16px;height:16px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236B625A' stroke-width='2.2' stroke-linecap='round'><circle cx='11' cy='11' r='7'/><path d='m20 20-3.5-3.5'/></svg>") no-repeat center/16px;pointer-events:none}
@@ -727,7 +727,7 @@ footer .brand b{font-family:'Amiri',Georgia,serif;font-size:20px}
   .ck-pay b{font-size:13.5px}
 }
 
-/* ================= DOORZ theme ================= */
+/* ================= brand theme ================= */
 :root{
   --red:#C1211B; --red-d:#9C1A15; --ink:#17120F; --ink-2:#211A16;
   --gold:#C1211B; --cream:#F4EBD7; --paper:#FFFBF2; --muted:#6E6355; --line:#E4D8BF;
@@ -774,7 +774,7 @@ footer .ram{color:#9C9184}
 .float{background:var(--red)}
 .prod-price{color:var(--red)}
 
-/* DOORZ tweaks */
+/* brand tweaks */
 .band{background:var(--ink)!important;color:#F6EFE2}
 .band .eyebrow{color:#FF6B62}
 .band .eyebrow::before{background:#FF6B62}
@@ -785,7 +785,7 @@ footer .ram{color:#9C9184}
   .hero{min-height:min(92vh,760px)}
 }
 
-/* DOORZ layout fixes */
+/* brand layout fixes */
 .about .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .about .stats div b{font-size:23px;line-height:1.1}
 .about .stats div span{display:block;font-size:12.5px;line-height:1.4;margin-top:2px}
@@ -794,7 +794,7 @@ footer .ram{color:#9C9184}
   .hero .bg{background:url("hero-m.jpg") center top/cover no-repeat}
 }
 
-/* DOORZ pass fixes */
+/* brand pass fixes */
 .hero .bg::after{background:linear-gradient(180deg,rgba(18,16,14,.78) 0%,rgba(18,16,14,.52) 34%,rgba(18,16,14,.94) 100%)}
 .card p.d{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .map{position:relative;display:block;border-radius:var(--r);overflow:hidden}
@@ -805,7 +805,7 @@ footer .ram{color:#9C9184}
   .map{margin-top:16px}
 }
 
-/* DOORZ photo scale normalisation: subjects that sit small inside their frame */
+/* brand photo scale normalisation: subjects that sit small inside their frame */
 img[src="p-smash.jpg"]{--k:2}
 img[src="p-molten.jpg"]{--k:1.88}
 img[src="p-no-mercy.jpg"]{--k:1.88}
@@ -815,10 +815,10 @@ img[src="p-croissant-2.jpg"]{--k:1.41}
 .card .ph img,.cat .cimg img,.prod-media img{transform:scale(var(--k,1))}
 .card:hover .ph img{transform:scale(calc(var(--k,1) * 1.04))}
 
-/* DOORZ parent pass: one logo in the desktop header, not the wordmark plus the badge */
+/* brand parent pass: one logo in the desktop header, not the wordmark plus the badge */
 @media(min-width:761px){header.top .brand img{display:none}}
 
-/* DOORZ parent pass 2 */
+/* brand parent pass 2 */
 @media(min-width:761px){footer .brand img{display:none}}
 .map{aspect-ratio:768/520;min-height:0}
 .map img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
