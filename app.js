@@ -368,14 +368,15 @@ function bindProduct(m) {
   const box = document.getElementById("prod");
   if (!box) return;
   const key = () => cartKey(m.id, m.sizes ? selKey(m) : "", fvOf(m.id));
+  const qty = () => { const el = box.querySelector(".qty span"); if (el) el.textContent = itemQty(m.id); };
   box.querySelectorAll("[data-psz]").forEach(b => b.onclick = () => { S.sel[m.id] = b.dataset.psz; save(); renderProduct(); });
   bindFv(box, m.id);
   const add = box.querySelector("[data-padd]");
-  if (add) add.onclick = () => { bump(key(), 1); toast(t("added")); openDrawer(); };
+  if (add) add.onclick = () => { bump(key(), 1); qty(); toast(t("added")); openDrawer(); };
   const inc = box.querySelector("[data-pinc]");
-  if (inc) inc.onclick = () => bump(key(), 1);
+  if (inc) inc.onclick = () => { bump(key(), 1); qty(); };
   const dec = box.querySelector("[data-pdec]");
-  if (dec) dec.onclick = () => bump(key(), -1);
+  if (dec) dec.onclick = () => { bump(key(), -1); qty(); };
 }
 
 function renderProduct() {
