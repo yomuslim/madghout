@@ -829,3 +829,4 @@ img[src="p-croissant-2.jpg"]{--k:1.41}
 body{background:var(--cream)}
 .card.noimg .body{padding-top:20px}
 .brand img{width:44px;height:44px;border-radius:12px;object-fit:contain;background:#0B3B2E;padding:3px}
+.hero h1 em,.hero-title em{color:var(--gold)}
