@@ -826,6 +826,7 @@ setInterval(refreshStatus, 60000);
   var animTo = null, animFrom = 0, animStart = 0, animDur = 420;
   var SPEED = 16, PAUSE = 1400;
   function track() { return box.querySelector(".cat-track"); }
+  var fits = false;
   function measure() {
     var tr = track(); if (!tr) return;
     var all = tr.querySelectorAll(".cat"); if (!all.length) return;
@@ -834,11 +835,15 @@ setInterval(refreshStatus, 60000);
     var w = 0;
     for (var i = 0; i < n; i++) w += all[i].getBoundingClientRect().width + gap;
     setW = w;
+    fits = setW > 0 && setW <= box.clientWidth + 2;
+    box.classList.toggle("fits", fits);
+    if (fits) { pos = 0; apply(); }
   }
   function apply() { var tr = track(); if (tr) tr.style.transform = "translateX(" + pos.toFixed(2) + "px)"; }
   function norm() { if (!setW) return; while (pos <= -setW) pos += setW; while (pos > 0) pos -= setW; }
   function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
   function tick(t) {
+    if (fits) { lastT = t; requestAnimationFrame(tick); return; }
     if (!lastT) lastT = t;
     var dt = Math.min((t - lastT) / 1000, 0.05); lastT = t;
     if (animTo !== null) {
@@ -853,6 +858,7 @@ setInterval(refreshStatus, 60000);
   }
   function centre(el) {
     if (!setW) measure();
+    if (fits) return;
     if (!setW) return;
     var r = el.getBoundingClientRect(), br = box.getBoundingClientRect();
     var delta = (r.left + r.width / 2) - (br.left + br.width / 2);
