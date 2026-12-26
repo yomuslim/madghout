@@ -120,7 +120,7 @@ function selectCat(id) {
   const box = document.getElementById("tabs");
   if (box) box.querySelectorAll("[data-cat]").forEach(x => x.classList.toggle("on", x.dataset.cat === S.cat));
   renderGrid();
-  if (box && !box.classList.contains("loop")) {
+  if (box && !box.classList.contains("loop") && !box.classList.contains("category-drift")) {
     const on = box.querySelector(".cat.on");
     if (on && on.scrollIntoView) { try { on.scrollIntoView({ block: "nearest", inline: "nearest" }); } catch (e) {} }
   }
@@ -137,34 +137,17 @@ function bindCats(box) {
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => layoutCats());
 }
 function layoutCats() {
+  /* the infinite category loop runs from the engine inline in menu.html */
   const box = document.getElementById("tabs");
   if (!box) return;
+  box.classList.remove("loop");
   const track = box.querySelector(".cat-track");
-  if (!track) return;
-  try {
-    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) { box.classList.remove("loop"); return; }
-    box.classList.add("loop");
-    track.style.animation = "none";
-    const items = track.querySelectorAll(".cat");
-    const n = CATS.length;
-    if (!n || items.length < n * 2) { box.classList.remove("loop"); return; }
-    const r0 = items[0].getBoundingClientRect();
-    const r1 = items[n].getBoundingClientRect();
-    const setW = Math.abs(r1.left - r0.left);
-    if (!setW || !isFinite(setW)) { box.classList.remove("loop"); return; }
-    const on = track.querySelector(".cat.on");
-    let a = on ? Math.abs(on.getBoundingClientRect().left - r0.left) : 0;
-    a = Math.min(a, setW);
-    const inset = box.clientWidth >= 700 ? 46 : 36;   // keep the active circle clear of the edge fade
-    a = ((a - inset) % setW + setW) % setW;
-    const dur = Math.max(24, setW / 22);          // ~22 px per second
-    const delay = -dur * (1 - a / setW);          // start with the active circle just inside the leading edge
-    track.style.setProperty("--shift", setW.toFixed(1) + "px");
-    track.style.setProperty("--dur", dur.toFixed(2) + "s");
-    track.style.setProperty("--delay", delay.toFixed(2) + "s");
+  if (track) {
     track.style.animation = "";
-    bindCats(box);
-  } catch (e) { box.classList.remove("loop"); }
+    track.style.removeProperty("--shift");
+    track.style.removeProperty("--dur");
+    track.style.removeProperty("--delay");
+  }
 }
 function cardHTML(m) {
   const d = m[S.lang] || m.ar;
@@ -787,115 +770,3 @@ window.addEventListener("resize", () => { clearTimeout(fitT); fitT = setTimeout(
 /* opening hours: boot + tick */
 try { refreshStatus(); } catch (e) { console.warn("refreshStatus", e); }
 setInterval(refreshStatus, 60000);
-
-/* manual category scroller: no auto-drift, snap to item, tapped item centred, short labels on phones */
-(function () {
-  var SHORT = {"مضغوط فراخ":["فراخ","Chicken"],"مضغوط لحم بلدي":["لحم","Beef"],"المبكبكة الليبية":["مبكبكة","Mbakbaka"],"العروض والصواني":["صواني","Trays"],"إضافات ومشروبات":["إضافات","Extras"]};
-  function lang() { return (document.documentElement.lang || "ar").slice(0,2) === "en" ? "en" : "ar"; }
-  function fix() {
-    var box = document.getElementById("tabs");
-    if (!box) return;
-    var small = window.innerWidth <= 640;
-    box.querySelectorAll(".cat").forEach(function (b) {
-      var lab = b.querySelector(".clab");
-      if (!lab) return;
-      if (!b.dataset.full) b.dataset.full = lab.textContent.trim();
-      var s = SHORT[b.dataset.cat];
-      var want = (small && s) ? s[lang() === "en" ? 1 : 0] : b.dataset.full;
-      if (lab.textContent !== want) lab.textContent = want;
-      if (!b.__scBound) {
-        b.__scBound = 1;
-        b.addEventListener("click", function () {
-          try { b.scrollIntoView({block:"nearest", inline:"center", behavior:"smooth"}); } catch (e) {}
-        });
-      }
-    });
-  }
-  if (document.readyState !== "loading") fix(); else document.addEventListener("DOMContentLoaded", fix);
-  window.addEventListener("load", fix);
-  window.addEventListener("resize", fix);
-  document.addEventListener("click", function () { setTimeout(fix, 30); }, true);
-  setInterval(fix, 2000);
-})();
-
-/* category row: gentle auto-drift + hand drag, tap centres the item */
-(function () {
-  var box = document.getElementById("tabs");
-  if (!box) return;
-  var pos = 0, setW = 0, dragging = false, lastX = 0, moved = 0, resumeAt = 0, lastT = 0, started = false;
-  var animTo = null, animFrom = 0, animStart = 0, animDur = 420;
-  var SPEED = 16, PAUSE = 1400;
-  function track() { return box.querySelector(".cat-track"); }
-  var fits = false;
-  function measure() {
-    var tr = track(); if (!tr) return;
-    var all = tr.querySelectorAll(".cat"); if (!all.length) return;
-    var n = Math.round(all.length / 3); if (n < 1) { setW = 0; return; }
-    var gap = parseFloat(getComputedStyle(tr).columnGap || getComputedStyle(tr).gap || 0) || 0;
-    var w = 0;
-    for (var i = 0; i < n; i++) w += all[i].getBoundingClientRect().width + gap;
-    setW = w;
-    fits = setW > 0 && setW <= box.clientWidth + 2;
-    box.classList.toggle("fits", fits);
-    if (fits) { pos = 0; apply(); }
-  }
-  function apply() { var tr = track(); if (tr) tr.style.transform = "translateX(" + pos.toFixed(2) + "px)"; }
-  function norm() { if (!setW) return; while (pos <= -setW) pos += setW; while (pos > 0) pos -= setW; }
-  function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
-  function tick(t) {
-    if (fits) { lastT = t; requestAnimationFrame(tick); return; }
-    if (!lastT) lastT = t;
-    var dt = Math.min((t - lastT) / 1000, 0.05); lastT = t;
-    if (animTo !== null) {
-      var k = Math.min((t - animStart) / animDur, 1);
-      pos = animFrom + (animTo - animFrom) * easeOut(k);
-      norm(); apply();
-      if (k >= 1) { animTo = null; resumeAt = Date.now() + PAUSE; }
-    } else if (!dragging && Date.now() > resumeAt) {
-      pos -= SPEED * dt; norm(); apply();
-    }
-    requestAnimationFrame(tick);
-  }
-  function centre(el) {
-    if (!setW) measure();
-    if (fits) return;
-    if (!setW) return;
-    var r = el.getBoundingClientRect(), br = box.getBoundingClientRect();
-    var delta = (r.left + r.width / 2) - (br.left + br.width / 2);
-    animFrom = pos; animTo = pos - delta; animStart = performance.now();
-  }
-  var pid = null, captured = false;
-  box.addEventListener("pointerdown", function (e) {
-    dragging = true; moved = 0; lastX = e.clientX; animTo = null; pid = e.pointerId; captured = false;
-  });
-  box.addEventListener("pointermove", function (e) {
-    if (!dragging || e.pointerId !== pid) return;
-    var dx = e.clientX - lastX; lastX = e.clientX; moved += Math.abs(dx);
-    if (!captured && moved > 4) { try { box.setPointerCapture(pid); captured = true; } catch (err) {} }
-    pos += dx; norm(); apply();
-  });
-  function endDrag() { if (!dragging) return; dragging = false; resumeAt = Date.now() + PAUSE; }
-  box.addEventListener("pointerup", endDrag);
-  box.addEventListener("pointercancel", endDrag);
-  box.addEventListener("pointerleave", endDrag);
-  box.addEventListener("click", function (e) {
-    var b = e.target && e.target.closest ? e.target.closest(".cat") : null;
-    if (!b || moved > 8) return;
-    setTimeout(function () { centre(b); }, 0);
-  }, true);
-  function boot() {
-    measure(); norm(); apply();
-    if (!started) { started = true; lastT = 0; requestAnimationFrame(tick); }
-  }
-  window.addEventListener("load", boot);
-  window.addEventListener("resize", function () { measure(); apply(); });
-  document.addEventListener("click", function () { setTimeout(measure, 60); }, true);
-  var tries = 0;
-  var iv = setInterval(function () {
-    tries++;
-    if (!setW) { measure(); if (setW) { norm(); apply(); } }
-    if (!started && setW) boot();
-    if (tries > 40 && setW && started) clearInterval(iv);
-  }, 250);
-})();
-
