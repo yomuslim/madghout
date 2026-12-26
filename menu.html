@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=1">
-<style id="cats-loop-v4">
+<style id="cats-loop-v5">
 #tabs.category-drift{position:relative;display:block;width:100%;overflow:hidden;white-space:nowrap;flex-wrap:nowrap;margin-bottom:24px;padding:4px 2px 14px;touch-action:pan-y;cursor:grab;
   -webkit-mask-image:linear-gradient(to right,transparent 0,#000 36px,#000 calc(100% - 36px),transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 36px,#000 calc(100% - 36px),transparent 100%)}
 #tabs.category-drift .cat-track{display:flex;width:max-content;max-width:none;flex-wrap:nowrap;flex-direction:row-reverse;direction:ltr;align-items:flex-start;gap:var(--category-gap,16px);white-space:nowrap;will-change:transform;animation:none!important}
@@ -128,14 +128,14 @@
 </aside>
 <div class="toast" id="toast"></div>
 <script src="app.js?v=5"></script>
-<script id="cats-loop-v4">
+<script id="cats-loop-v5">
 (()=>{
   const box=document.getElementById('tabs');
   if(!box)return;
   const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const SPEED=20,IDLE=2600,FRICTION=.93;
   const lang=()=>((document.documentElement.lang||'ar').slice(0,2)==='en'?'en':'ar');
-  const SHORT={"chicken":["فراخ","Chicken"],"meat":["لحم","Beef"],"mab":["مبكبكة","Mbakbaka"],"offers":["صواني","Trays"],"extras":["إضافات","Extras"]};
+  const SHORT={"مضغوط فراخ":["فراخ","Chicken"],"مضغوط لحم بلدي":["لحم","Beef"],"المبكبكة الليبية":["مبكبكة","Mbakbaka"],"العروض والصواني":["صواني","Trays"],"إضافات ومشروبات":["إضافات","Extras"]};
   const shortLabel=(value,key)=>{
     const text=(value||'').trim();
     const m=SHORT[key];
@@ -169,8 +169,17 @@
       const t=b.textContent.trim();b.textContent='';
       l=document.createElement('span');l.className='category-label';l.textContent=t;b.appendChild(l);
     }
-    const short=shortLabel(l.textContent,b.dataset.cat);
-    if(short&&short!==l.textContent)l.textContent=short;
+    if(!b.dataset.full)b.dataset.full=(l.textContent||'').trim();
+    return l;
+  }
+  function labelWidth(l){try{const r=document.createRange();r.selectNodeContents(l);return r.getBoundingClientRect().width;}catch(_){return l.scrollWidth||0;}}
+  function applyLabels(list){
+    const pairs=[];
+    list.forEach(b=>{const l=b.querySelector('.category-label,.clab');if(l)pairs.push([b,l]);});
+    if(!pairs.length)return;
+    pairs.forEach(([b,l])=>{l.textContent=b.dataset.full||l.textContent;});
+    const tight=pairs.some(([b,l])=>labelWidth(l)>Math.max(40,b.clientWidth-2));
+    pairs.forEach(([b,l])=>{const full=b.dataset.full||l.textContent;const want=tight?(shortLabel(full,b.dataset.cat)||full):full;if(l.textContent!==want)l.textContent=want;});
   }
   function addPhoto(b){
     if(b.querySelector('.cimg'))return;
@@ -223,6 +232,7 @@
       b.style.direction=document.documentElement.dir||'rtl';
       b.style.scrollSnapAlign='center';b.style.whiteSpace='nowrap';
     });
+    applyLabels(originals);
     if(reduce){
       box.classList.add('static');items=originals;measure();
       if(!built){built=true}
