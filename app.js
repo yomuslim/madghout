@@ -822,21 +822,20 @@ setInterval(refreshStatus, 60000);
 (function () {
   var box = document.getElementById("tabs");
   if (!box) return;
-  var track = box.querySelector(".cat-track");
-  if (!track) return;
   var pos = 0, setW = 0, dragging = false, lastX = 0, moved = 0, resumeAt = 0, lastT = 0, started = false;
   var animTo = null, animFrom = 0, animStart = 0, animDur = 420;
   var SPEED = 16, PAUSE = 1400;
-  function cats() { return track.querySelectorAll(".cat"); }
+  function track() { return box.querySelector(".cat-track"); }
   function measure() {
-    var all = cats(); if (!all.length) return;
+    var tr = track(); if (!tr) return;
+    var all = tr.querySelectorAll(".cat"); if (!all.length) return;
     var n = Math.round(all.length / 3); if (n < 1) { setW = 0; return; }
-    var gap = parseFloat(getComputedStyle(track).columnGap || getComputedStyle(track).gap || 0) || 0;
+    var gap = parseFloat(getComputedStyle(tr).columnGap || getComputedStyle(tr).gap || 0) || 0;
     var w = 0;
     for (var i = 0; i < n; i++) w += all[i].getBoundingClientRect().width + gap;
     setW = w;
   }
-  function apply() { track.style.transform = "translateX(" + pos.toFixed(2) + "px)"; }
+  function apply() { var tr = track(); if (tr) tr.style.transform = "translateX(" + pos.toFixed(2) + "px)"; }
   function norm() { if (!setW) return; while (pos <= -setW) pos += setW; while (pos > 0) pos -= setW; }
   function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
   function tick(t) {
@@ -853,6 +852,7 @@ setInterval(refreshStatus, 60000);
     requestAnimationFrame(tick);
   }
   function centre(el) {
+    if (!setW) measure();
     if (!setW) return;
     var r = el.getBoundingClientRect(), br = box.getBoundingClientRect();
     var delta = (r.left + r.width / 2) - (br.left + br.width / 2);
@@ -876,10 +876,18 @@ setInterval(refreshStatus, 60000);
     if (!b || moved > 8) return;
     setTimeout(function () { centre(b); }, 0);
   }, true);
-  function boot() { measure(); norm(); apply(); if (!started) { started = true; requestAnimationFrame(tick); } }
+  function boot() {
+    measure(); norm(); apply();
+    if (!started) { started = true; lastT = 0; requestAnimationFrame(tick); }
+  }
   window.addEventListener("load", boot);
   window.addEventListener("resize", function () { measure(); apply(); });
-  document.addEventListener("click", function () { setTimeout(function () { measure(); }, 60); }, true);
-  setTimeout(boot, 300);
-  setInterval(function () { if (!setW) { measure(); if (setW) { norm(); apply(); } } }, 1200);
+  document.addEventListener("click", function () { setTimeout(measure, 60); }, true);
+  var tries = 0;
+  var iv = setInterval(function () {
+    tries++;
+    if (!setW) { measure(); if (setW) { norm(); apply(); } }
+    if (!started && setW) boot();
+    if (tries > 40 && setW && started) clearInterval(iv);
+  }, 250);
 })();
