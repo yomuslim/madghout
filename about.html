@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DOORZ BURGER | برجر على الفحم · محطة الرمل، إسكندرية</title>
+<meta name="description" content="برجر بالسمن البلدي، بيتزا، مكرونة وحواوشي في محطة الرمل، الإسكندرية. اختار من المنيو وأكمل أوردرك.">
+<meta name="theme-color" content="#17120F">
+<meta property="og:type" content="restaurant">
+<meta property="og:site_name" content="DOORZ">
+<meta property="og:title" content="DOORZ BURGER | برجر على الفحم · محطة الرمل، إسكندرية">
+<meta property="og:description" content="برجر بالسمن البلدي، بيتزا، مكرونة وحواوشي في محطة الرمل، الإسكندرية. اختار من المنيو وأكمل أوردرك.">
+<meta property="og:image" content="https://doorz.pages.dev/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DOORZ BURGER - محطة الرمل، إسكندرية">
+<meta property="og:url" content="https://doorz.pages.dev/">
+<meta property="og:locale" content="ar_EG">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://doorz.pages.dev/og.jpg">
+<link rel="icon" href="logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=1">
+</head>
+<body data-page="home">
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="index.html">
+      <img src="logo.jpg" alt="DOORZ">
+      <span class="bn"><b data-t="brand">DOORZ</b><span data-t="brandSub">برجر · محطة الرمل، إسكندرية</span></span>
+    </a>
+    <nav class="main">
+      <a href="index.html" data-t="navHome">الرئيسية</a>
+      <a href="menu.html" data-t="navMenu">المنيو</a>
+      <a href="index.html#about" data-t="navAbout">عننا</a>
+      <a href="index.html#contact" data-t="navContact">تواصل معانا</a>
+    </nav>
+    <div class="tools">
+      <span class="openpill on" id="openPill"></span>
+      <div class="lang" id="lang" role="switch" aria-label="Language">
+        <div class="knob"></div>
+        <span data-lang="en">EN</span>
+        <span data-lang="ar" class="on">AR</span>
+      </div>
+      <button class="cart-btn" id="cartBtn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>
+        <span data-t="cart">السلة</span>
+        <span class="cnt" id="cartCount">0</span>
+      </button>
+      <button class="burger" id="burger" aria-label="Menu"><i></i></button>
+    </div>
+  </div>
+</header>
+<section class="hero" id="home">
+  <div class="hero-media"><img src="hero.jpg" alt="برجر DOORZ"></div>
+  <div class="hero-veil"></div>
+  <div class="hero-body">
+    <span class="hero-kicker" data-t="heroKicker">محطة الرمل · إسكندرية</span>
+    <h1 data-t="heroTitle">DOORZ <em>BURGER</em></h1>
+    <span class="hero-rule"></span>
+    <p class="hero-line" data-t="heroLine">برجر على الفحم · بطاطس · كونو جبنة</p>
+    <div class="hero-act">
+      <a class="btn btn-solid" href="menu.html" data-t="heroCta1">اطلب من المنيو</a>
+      <a class="hero-link" href="#place" data-t="heroCta2">المواعيد والعنوان</a>
+    </div>
+  </div>
+  <div class="hero-foot">
+    <span data-t="heroFoot1">يوميًا من ١٠ ص لـ ٢ ص</span><i></i>
+    <a href="https://wa.me/201131815975" target="_blank" rel="noopener" data-wa="1">01131815975</a><i></i>
+    <span data-t="heroFoot2">أوردر من الموقع</span>
+  </div>
+</section>
+
+
+
+<section class="menu" id="best">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow" data-t="bestEyebrow">الأكثر مبيعًا</span>
+      <h2 data-t="bestTitle">اللي الكل بيطلبه</h2>
+      <p data-t="bestSub">أصناف بتتكرر على كل ترابيزة.</p>
+    </div>
+    <div class="grid" id="bestGrid"></div>
+    <div style="margin-top:34px;text-align:center">
+      <a class="btn btn-ghost" href="menu.html" data-t="bestCta">شوف المنيو كله</a>
+    </div>
+  </div>
+</section>
+
+<section class="menu band" id="offers">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow" data-t="offersEyebrow">بندل</span>
+      <h2 data-t="offersTitle">بندل أوفر</h2>
+      <p data-t="offersSub">برجر + كونو + ڤي كولا بسعر أقل من سعرهم لوحدهم.</p>
+    </div>
+    <div class="grid" id="offerGrid"></div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap row">
+    <div class="ph reveal"><img src="about.jpg" alt="DOORZ"></div>
+    <div class="reveal">
+      <span class="eyebrow" data-t="aboutEyebrow">عننا</span>
+      <h2 data-t="aboutTitle">DOORZ في محطة الرمل</h2>
+      <p data-t="aboutP1">DOORZ برجر في محطة الرمل، جوه مول الخالدين في إسكندرية. برجر بيتشوي على الفحم، خبز بريوش، بطاطس مقرمشة، وكونو جبنة.</p>
+      <p data-t="aboutP2">اختار من المنيو، اكتب بياناتك، وإحنا بنجهز الأوردر ونوصله.</p>
+      <div class="stats">
+        <div><b data-t="stat1">٩٦</b><span data-t="stat1b">صنف على المنيو</span></div>
+        <div><b data-t="stat2">٩</b><span data-t="stat2b">أقسام من الساندوتش للحلو</span></div>
+        <div><b data-t="stat3">٢ ص</b><span data-t="stat3b">بيفتح كل يوم لحد</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="steps">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow" data-t="stepsEyebrow">إزاي تطلب</span>
+      <h2 data-t="stepsTitle">تلات خطوات</h2>
+    </div>
+    <div class="row">
+      <div class="st reveal"><b class="n">١</b><div><h4 data-t="s1">اختار من المنيو</h4><p data-t="s1p">ضيف الأصناف اللي تحبها للسلة، وحدد الحجم والكمية.</p></div></div>
+      <div class="st reveal"><b class="n">٢</b><div><h4 data-t="s2">اكتب بياناتك</h4><p data-t="s2p">الاسم والموبايل والعنوان، وبعدها أكد الأوردر.</p></div></div>
+      <div class="st reveal"><b class="n">٣</b><div><h4 data-t="s3">استلم وادفع</h4><p data-t="s3p">بنأكد الأوردر معاك، وبنوصله، والدفع عند الاستلام.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="place">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow" data-t="placeEyebrow">العنوان</span>
+      <h2 data-t="placeTitle">مكاننا</h2>
+    </div>
+    <div class="row">
+      <div class="info reveal">
+        <h3 data-t="contactH">DOORZ BURGER</h3>
+        <div class="li"><div class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></div><div><b data-t="addrL">العنوان</b><span data-t="addrV">محطة الرمل، جوه مول الخالدين، إسكندرية</span></div></div>
+        <a class="btn btn-red mapbtn" href="https://www.google.com/maps/search/?api=1&query=DOORZ%20burger%20Raml%20Station%20Alexandria" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span data-t="openMap">افتح الموقع على الخريطة</span></a>
+      </div>
+      <a class="map reveal" href="https://www.google.com/maps/search/?api=1&query=DOORZ%20burger%20Raml%20Station%20Alexandria" target="_blank" rel="noopener" aria-label="DOORZ on the map">
+        <img src="map.jpg" alt="DOORZ - Raml Station, Alexandria">
+        <span class="osm">© OpenStreetMap</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow" data-t="talkEyebrow">التواصل</span>
+      <h2 data-t="talkTitle">كلّمنا</h2>
+      <p data-t="talkSub">أرقامنا وحساباتنا ومواعيد العمل.</p>
+    </div>
+    <div class="talk">
+      <div class="tc reveal"><div class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg></div><b data-t="phoneL">الموبايل</b><a href="tel:+201131815975" data-tel="1">01131815975</a></div>
+      <div class="tc reveal"><div class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h4l2 5-2.5 1.5a12 12 0 0 0 5 5L14 14l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 3 6a1 1 0 0 1 1-1Z"/></svg></div><b data-t="waL">واتساب</b><a href="https://wa.me/201131815975" target="_blank" rel="noopener" data-wa="1">01131815975</a></div>
+      <div class="tc reveal"><div class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><b data-t="hoursL">المواعيد</b><span data-hours>يومياً من 10:00 ص لحد 2:00 ص</span></div>
+      <div class="tc reveal"><div class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1V7.9c0-.9.3-1.5 1.6-1.5h1.6V3.6c-.3 0-1.3-.1-2.4-.1-2.4 0-4.1 1.5-4.1 4.2v2.2H7.5V13h2.7v8h3.3Z"/></svg></div><b data-t="fbL">فيسبوك</b><a href="https://www.facebook.com/profile.php?id=61592729366605" target="_blank" rel="noopener">DOORZ</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="feats">
+  <div class="wrap row">
+    <div class="f reveal">
+      <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 18c0-6 4-11 8-11s8 5 8 11"/><path d="M4 18h16"/><path d="M9 18c0-3 1.5-6 3-6s3 3 3 6"/></svg></div>
+      <div><h4 data-t="f1">على الفحم</h4><p data-t="f1p">البرجر عندنا بيتشوي على الفحم، وده اللي بيدي الطعم الدخاني.</p></div>
+    </div>
+    <div class="f reveal">
+      <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 11h13l-1.5 8.5a2 2 0 0 1-2 1.5H6.5a2 2 0 0 1-2-1.5L3 11Z"/><path d="M6 11V7a4 4 0 0 1 8 0"/><path d="M19 6v13"/></svg></div>
+      <div><h4 data-t="f2">أوردر من الموقع</h4><p data-t="f2p">اختار الأصناف، اكتب اسمك ورقمك، وبنأكدلك الأوردر.</p></div>
+    </div>
+    <div class="f reveal">
+      <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 7h11v10H3z"/><path d="M14 10h4l3 3v4h-7z"/><circle cx="7" cy="18.5" r="1.5"/><circle cx="17.5" cy="18.5" r="1.5"/></svg></div>
+      <div><h4 data-t="f3">فاتح لحد ٢ الصبح</h4><p data-t="f3p">كل يوم من ١٠ الصبح لحد ٢ بعد منتصف الليل.</p></div>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <div>
+        <div class="brand"><img src="logo.jpg" alt=""><span class="bn"><b data-t="brand">DOORZ</b></span></div>
+        <p data-t="footP">برجر على الفحم في محطة الرمل، إسكندرية. اطلب من الموقع.</p>
+        <div class="fhours"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-hours>يومياً من 10:00 ص لحد 2:00 ص</span></div>
+        <div class="socials">
+          <a href="https://www.facebook.com/profile.php?id=61592729366605" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1V7.9c0-.9.3-1.5 1.6-1.5h1.6V3.6c-.3 0-1.3-.1-2.4-.1-2.4 0-4.1 1.5-4.1 4.2v2.2H7.5V13h2.7v8h3.3Z"/></svg></a>
+          <a href="https://www.instagram.com/doorz.eg/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c2.7 0 3 0 4 .1 1 0 1.6.2 2 .4.5.2.9.5 1.3.9.4.4.7.8.9 1.3.2.4.3 1 .4 2 0 1 .1 1.3.1 4s0 3-.1 4c0 1-.2 1.6-.4 2a3.6 3.6 0 0 1-.9 1.3c-.4.4-.8.7-1.3.9-.4.2-1 .3-2 .4-1 0-1.3.1-4 .1s-3 0-4-.1c-1 0-1.6-.2-2-.4a3.6 3.6 0 0 1-1.3-.9 3.6 3.6 0 0 1-.9-1.3c-.2-.4-.3-1-.4-2 0-1-.1-1.3-.1-4s0-3 .1-4c0-1 .2-1.6.4-2 .2-.5.5-.9.9-1.3.4-.4.8-.7 1.3-.9.4-.2 1-.3 2-.4 1 0 1.3-.1 4-.1Zm0 3.8a6 6 0 1 0 0 12 6 6 0 0 0 0-12Zm0 9.9a3.9 3.9 0 1 1 0-7.8 3.9 3.9 0 0 1 0 7.8Zm7.6-10.1a1.4 1.4 0 1 1-2.8 0 1.4 1.4 0 0 1 2.8 0Z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h5 data-t="footNav">روابط</h5>
+        <ul>
+          <li><a href="menu.html" data-t="navMenu">المنيو</a></li>
+          <li><a href="index.html#about" data-t="navAbout">عننا</a></li>
+          <li><a href="index.html#contact" data-t="navContact">تواصل معانا</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5 data-t="footContact">تواصل</h5>
+        <ul>
+          <li data-t="addrV">محطة الرمل، جوه مول الخالدين، إسكندرية</li>
+          <li><a href="tel:+201131815975" data-tel="1">01131815975</a></li>
+          <li><a href="https://www.facebook.com/profile.php?id=61592729366605" target="_blank" rel="noopener">Facebook</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy"><span data-t="copyR">DOORZ · جميع الحقوق محفوظة</span></div>
+  </div>
+</footer>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="hd"><h3 id="drawerTitle" data-t="cart">السلة</h3><button class="xbtn" id="closeDrawer" aria-label="Close">✕</button></div>
+  <div class="bd" id="drawerBody"></div>
+  <div class="ft" id="drawerFoot"></div>
+</aside>
+<div class="toast" id="toast"></div>
+<script src="app.js?v=1"></script>
+</body>
+</html>
