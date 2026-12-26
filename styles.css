@@ -830,3 +830,10 @@ body{background:var(--cream)}
 .card.noimg .body{padding-top:20px}
 .brand img{width:44px;height:44px;border-radius:12px;object-fit:contain;background:#0B3B2E;padding:3px}
 .hero h1 em,.hero-title em{color:var(--gold)}
+
+/* category row: manual scroller, native drag + momentum, snap, no auto-drift */
+.cats.loop{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scroll-snap-type:x proximity;justify-content:flex-start;touch-action:pan-x pan-y;-webkit-mask-image:none;mask-image:none}
+.cats.loop .cat-track{animation:none!important;transform:none!important;display:flex;gap:inherit;will-change:auto}
+.cats.loop .cat[data-dup]{display:none!important}
+.cats .cat{scroll-snap-align:center;flex:0 0 auto}
+@media(min-width:900px){.cats.loop{justify-content:center}}

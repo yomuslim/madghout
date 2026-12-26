@@ -787,3 +787,33 @@ window.addEventListener("resize", () => { clearTimeout(fitT); fitT = setTimeout(
 /* opening hours: boot + tick */
 try { refreshStatus(); } catch (e) { console.warn("refreshStatus", e); }
 setInterval(refreshStatus, 60000);
+
+/* manual category scroller: no auto-drift, snap to item, tapped item centred, short labels on phones */
+(function () {
+  var SHORT = {"مضغوط فراخ":["فراخ","Chicken"],"مضغوط لحم بلدي":["لحم","Beef"],"المبكبكة الليبية":["مبكبكة","Mbakbaka"],"العروض والصواني":["صواني","Trays"],"إضافات ومشروبات":["إضافات","Extras"]};
+  function lang() { return (document.documentElement.lang || "ar").slice(0,2) === "en" ? "en" : "ar"; }
+  function fix() {
+    var box = document.getElementById("tabs");
+    if (!box) return;
+    var small = window.innerWidth <= 640;
+    box.querySelectorAll(".cat").forEach(function (b) {
+      var lab = b.querySelector(".clab");
+      if (!lab) return;
+      if (!b.dataset.full) b.dataset.full = lab.textContent.trim();
+      var s = SHORT[b.dataset.cat];
+      var want = (small && s) ? s[lang() === "en" ? 1 : 0] : b.dataset.full;
+      if (lab.textContent !== want) lab.textContent = want;
+      if (!b.__scBound) {
+        b.__scBound = 1;
+        b.addEventListener("click", function () {
+          try { b.scrollIntoView({block:"nearest", inline:"center", behavior:"smooth"}); } catch (e) {}
+        });
+      }
+    });
+  }
+  if (document.readyState !== "loading") fix(); else document.addEventListener("DOMContentLoaded", fix);
+  window.addEventListener("load", fix);
+  window.addEventListener("resize", fix);
+  document.addEventListener("click", function () { setTimeout(fix, 30); }, true);
+  setInterval(fix, 2000);
+})();
